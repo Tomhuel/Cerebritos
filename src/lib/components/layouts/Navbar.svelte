@@ -1,0 +1,80 @@
+<script lang="ts">
+	import { pages } from '$lib/config/pages';
+	import { menuOpen } from '$lib/stores/ui';
+	import Dropdown from './Dropdown.svelte';
+
+	function toggleMenu() {
+		console.log($menuOpen);
+		menuOpen.set(!$menuOpen);
+	}
+</script>
+
+<nav
+	class="fixed top-0 right-0 left-0 z-50 flex h-14 items-center justify-between bg-white px-8 py-2 shadow-md outline outline-primary"
+>
+	<a href="/" class="flex items-center justify-start gap-2">
+		<img src="/logos/svg/color-no-letters.svg" class="w-10" alt="" />
+		<span
+			class="bg-gradient [background-clip:text!important] font-space-grotesk text-2xl text-transparent"
+			>Cerebritos</span
+		>
+	</a>
+	<div class="hidden items-center justify-start w-full px-16 gap-4 md:flex text-gray-800">
+		<a href="/sobre-nosotros" class="block px-4 py-2 hover:text-primary">Sobre nosotros</a>
+		<Dropdown title="Actividades">
+			<a href={pages.ligaCerebritos} class="block px-6 py-2 hover:text-primary">Liga Cerebritos</a>
+			<a href={pages.proAcademy} class="block px-6 py-2 hover:text-primary">Cerebritos Pro Academy</a>
+			<a href={pages.eventos} class="block px-6 py-2 hover:text-primary">Próximos eventos</a>
+		</Dropdown>
+	</div>
+	<div class="flex items-center justify-center md:hidden">
+		<button onclick={toggleMenu} title="toggleMenu">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				class="h-6 w-6"
+				fill="none"
+				viewBox="0 0 24 24"
+				stroke="currentColor"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M4 6h16M4 12h16M4 18h16"
+				/>
+			</svg>
+		</button>
+
+		<ul
+			class="{$menuOpen
+				? 'block'
+				: 'hidden'} absolute top-full left-0 z-20 w-full border-t border-gray-200 bg-white px-8 py-6 outline outline-primary md:hidden"
+		>
+			<li><a href="/" class="block px-4 py-2 hover:text-primary">Inicio</a></li>
+			<li>
+				<a href="/sobre-nosotros" class="block px-4 py-2 hover:text-primary">Sobre nosotros</a>
+			</li>
+			<li>
+				<ul>
+					<li><span class="block px-4 py-2">Actividades</span></li>
+					<li>
+						<a href={pages.ligaCerebritos} class="block px-8 py-2 hover:text-primary">Liga Cerebritos</a>
+					</li>
+					<li>
+						<a href={pages.proAcademy} class="block px-8 py-2 hover:text-primary">Cerebritos Pro Academy</a>
+					</li>
+					<li>
+						<a href={pages.eventos} class="block px-8 py-2 hover:text-primary">Próximos eventos</a>
+					</li>
+				</ul>
+			</li>
+			<li class="pt-4">
+				<a href="/#" class="bg-gradient mx-16 block rounded px-4 py-2 text-center text-white"
+					>Acceder</a
+				>
+			</li>
+		</ul>
+	</div>
+
+	<a href="/#" class="bg-gradient hidden rounded px-4 py-2 text-white md:block">Acceder</a>
+</nav>
