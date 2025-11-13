@@ -17,10 +17,6 @@
 
 <main class="pt-14">
 	{@render children()}
-	{@render children()}
-	{@render children()}
-	{@render children()}
-	{@render children()}
 </main>
 
 <Footer/>

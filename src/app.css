@@ -26,3 +26,15 @@
         white 99%
         );
 }
+
+.bg-reverse-white-gradient {
+    background: linear-gradient(
+        135deg, 
+        white 1%, 
+        oklch(.95 .03 195.08) 99%
+        );
+}
+
+.bg-blue {
+    background: oklch(.95 .03 195.08);
+}

@@ -3,7 +3,7 @@
 
 </script>
 
-<footer class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 md:gap-0 gap-y-4 items-start px-8 py-6">
+<footer class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 md:gap-0 gap-y-4 items-start px-8 py-6 border-t border-primary">
 	<div>
 		<h3 class="text-2xl text-primary">Cerebritos</h3>
 		<span class="text-sm text-gray-600">Entrenando mentes desde 2015</span>

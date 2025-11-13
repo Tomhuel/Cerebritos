@@ -51,7 +51,7 @@
 	</button>
 
 	{#if isOpen}
-		<div class="absolute top-8 z-10 w-max rounded border border-primary bg-white shadow-md">
+		<div class="absolute top-8 z-10 w-max rounded-lg border border-primary bg-white shadow-md">
 			{@render children()}
 		</div>
 	{/if}

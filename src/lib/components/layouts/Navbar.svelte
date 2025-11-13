@@ -22,9 +22,9 @@
 	<div class="hidden items-center justify-start w-full px-16 gap-4 md:flex text-gray-800">
 		<a href="/sobre-nosotros" class="block px-4 py-2 hover:text-primary">Sobre nosotros</a>
 		<Dropdown title="Actividades">
-			<a href={pages.ligaCerebritos} class="block px-6 py-2 hover:text-primary">Liga Cerebritos</a>
-			<a href={pages.proAcademy} class="block px-6 py-2 hover:text-primary">Cerebritos Pro Academy</a>
-			<a href={pages.eventos} class="block px-6 py-2 hover:text-primary">Próximos eventos</a>
+			<a href={pages.ligaCerebritos} class="block px-6 py-2 hover:text-primary transition-colors duration-150 ease-in-out">Liga Cerebritos</a>
+			<a href={pages.proAcademy} class="block px-6 py-2 hover:text-primary transition-colors duration-150 ease-in-out">Cerebritos Pro Academy</a>
+			<a href={pages.eventos} class="block px-6 py-2 hover:text-primary transition-colors duration-150 ease-in-out">Próximos eventos</a>
 		</Dropdown>
 	</div>
 	<div class="flex items-center justify-center md:hidden">
@@ -58,23 +58,23 @@
 				<ul>
 					<li><span class="block px-4 py-2">Actividades</span></li>
 					<li>
-						<a href={pages.ligaCerebritos} class="block px-8 py-2 hover:text-primary">Liga Cerebritos</a>
+						<a href={pages.ligaCerebritos} class="block px-8 py-2 hover:text-primary transition-colors duration-150 ease-in-out">Liga Cerebritos</a>
 					</li>
 					<li>
-						<a href={pages.proAcademy} class="block px-8 py-2 hover:text-primary">Cerebritos Pro Academy</a>
+						<a href={pages.proAcademy} class="block px-8 py-2 hover:text-primary transition-colors duration-150 ease-in-out">Cerebritos Pro Academy</a>
 					</li>
 					<li>
-						<a href={pages.eventos} class="block px-8 py-2 hover:text-primary">Próximos eventos</a>
+						<a href={pages.eventos} class="block px-8 py-2 hover:text-primary transition-colors duration-150 ease-in-out">Próximos eventos</a>
 					</li>
 				</ul>
 			</li>
 			<li class="pt-4">
-				<a href="/#" class="bg-gradient mx-16 block rounded px-4 py-2 text-center text-white"
+				<a href="/#" class="bg-gradient mx-16 block rounded-lg px-4 py-2 text-center text-white"
 					>Acceder</a
 				>
 			</li>
 		</ul>
 	</div>
 
-	<a href="/#" class="bg-gradient hidden rounded px-4 py-2 text-white md:block">Acceder</a>
+	<a href="/#" class="bg-gradient hidden rounded-lg px-4 py-2 text-white md:block">Acceder</a>
 </nav>
