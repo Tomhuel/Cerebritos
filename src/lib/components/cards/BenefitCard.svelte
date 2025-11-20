@@ -6,7 +6,7 @@
 </script>
 
 <div class="flex flex-col items-start gap-4 rounded-xl border py-4 px-6 hover:shadow-2xl transition-shadow duration-500">
-	<div class="flex">
+	<div class="flex xl:justify-start justify-center w-full">
 		<div class="flex items-center justify-center rounded-lg bg-primary/20 p-2">
 			{@render icon()}
 		</div>
