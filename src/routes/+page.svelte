@@ -33,7 +33,7 @@
 	id={sectionIds.inicio}
 >
 	<div class="flex items-center justify-center px-4 lg:hidden">
-		<img src="/images/Cerebritos_Photos/cerebritos.jpg" class="rounded-2xl" alt="" />
+		<img src="/images/photos/cerebritos.jpg" class="rounded-2xl" alt="" />
 	</div>
 	<div class="flex flex-col justify-center px-4 text-center md:px-0 md:text-left">
 		<h1 class="text-4xl">Desarrolla las inteligencias múltiples con Cerebritos</h1>
