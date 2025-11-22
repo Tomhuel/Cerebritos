@@ -1,7 +1,18 @@
 <script lang="ts">
 	import BenefitCard from '$lib/components/cards/BenefitCard.svelte';
+	import EventCard from '$lib/components/cards/EventCard.svelte';
 	import TallerCard from '$lib/components/cards/TallerCard.svelte';
-	import { BrainIcon, ChatIcon, LightIcon, CalendarIcon, UsersIcon, CanaryIcon } from '$lib/components/icons';
+	import {
+		BrainIcon,
+		ChatIcon,
+		LightIcon,
+		CalendarIcon,
+		UsersIcon,
+		CanaryIcon,
+		TrophyIcon,
+		SchoolIcon,
+		RankingIcon,
+	} from '$lib/components/icons';
 	import { pages } from '$lib/config/pages';
 
 	const sectionIds = {
@@ -112,10 +123,10 @@
 </section>
 
 <section
-	class="bg-reverse-white-gradient grid-col-1 grid gap-8 px-4 py-16 text-4xl lg:grid-cols-2 md:px-16 md:py-32"
+	class="bg-reverse-white-gradient grid-col-1 grid gap-8 px-4 py-16 text-4xl md:px-16 md:py-32 lg:grid-cols-2"
 	id={sectionIds.talleres}
 >
-	<div class="flex flex-col justify-center items-center lg:items-start text-center lg:text-left">
+	<div class="flex flex-col items-center justify-center text-center lg:items-start lg:text-left">
 		<h2
 			class="bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent"
 		>
@@ -126,8 +137,8 @@
 			inteligencia de las personas. Ejemplos son cubos de Rubik, Ricochet Robots, Kloski, Abalone y
 			muchos juegos más.
 		</p>
-		<ul class="flex flex-col gap-8 lg:gap-2 text-xl text-primary">
-			<li class="flex flex-col lg:flex-row items-center justify-start gap-4">
+		<ul class="flex flex-col gap-8 text-xl text-primary lg:gap-2">
+			<li class="flex flex-col items-center justify-start gap-4 lg:flex-row">
 				<div class="rounded-full bg-primary p-3 text-white">
 					<CalendarIcon width="36" />
 				</div>
@@ -138,7 +149,7 @@
 					>
 				</div>
 			</li>
-			<li class="flex flex-col lg:flex-row items-center justify-start gap-4">
+			<li class="flex flex-col items-center justify-start gap-4 lg:flex-row">
 				<div class="rounded-full bg-primary p-3 text-white">
 					<UsersIcon width="36" />
 				</div>
@@ -149,7 +160,7 @@
 					>
 				</div>
 			</li>
-			<li class="flex flex-col lg:flex-row items-center justify-start gap-4">
+			<li class="flex flex-col items-center justify-start gap-4 lg:flex-row">
 				<div class="rounded-full bg-primary p-3 text-white">
 					<CanaryIcon width="36" />
 				</div>
@@ -162,7 +173,7 @@
 			</li>
 		</ul>
 	</div>
-	<div class="grid max-h-[700px] grid-cols-2 gap-4">
+	<div class="grid max-h-[700px] grid-cols-1 gap-4 sm:grid-cols-2">
 		<TallerCard title="Cubos de rubik" image="/images/photos/taller_rubik.jpg" />
 		<TallerCard title="Juegos de mesa" image="/images/photos/taller_rubik_kloski.jpg" />
 		<TallerCard title="Puzzles lógicos" image="/images/photos/taller_kloski.jpg" />
@@ -170,8 +181,38 @@
 	</div>
 </section>
 
-<section class="bg-reverse-white-gradient py-32 text-4xl" id={sectionIds.eventos}>
-	<h2>Eventos</h2>
+<section
+	class="flex flex-col items-center gap-8 bg-white py-16 text-center text-4xl md:py-32"
+	id={sectionIds.eventos}
+>
+	<h2
+		class="bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent"
+	>
+		Eventos
+	</h2>
+	<div class="grid grid-cols-3 gap-6 px-24">
+		<EventCard
+			title="Liga Cerebritos"
+			description="Accede a la liga de Cerebritos, donde podrás competir con todos los integrantes de Cerebritos"
+			link={pages.ligaCerebritos}
+		>
+			<TrophyIcon width="36" classname="text-primary"></TrophyIcon>
+		</EventCard>
+		<EventCard
+			title="Ranking"
+			description="Accede al ranking oficial de la Liga Cerebritos, donde todos los tiempos y posiciones se publican"
+			link={pages.ranking}
+		>
+			<RankingIcon width="36" classname="text-primary"></RankingIcon>
+		</EventCard>
+		<EventCard
+			title="Interescolar Cerebritos"
+			description="Uniros tú y tu escuela a la Liga Interescolar de Cerebritos, donde varios colegios de toda Canarias compiten entre sí en retos de lógica y resolución"
+			link={pages.interescolar}
+		>
+			<SchoolIcon width="36" classname="text-primary"></SchoolIcon>
+		</EventCard>
+	</div>
 </section>
 
 <section class="bg-reverse-white-gradient py-32 text-4xl" id={sectionIds.cerebritosProAcademy}>

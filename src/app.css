@@ -9,6 +9,8 @@
     --color-tertiary: #039060;
     --color-text-primary: #000000;
     --color-text-secondary: #717171;
+
+    --text-md: 1rem;
     
     --font-space-grotesk: "Space Grotesk", sans-serif;
 }

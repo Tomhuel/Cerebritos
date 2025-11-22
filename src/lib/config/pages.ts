@@ -7,4 +7,6 @@ export const pages = {
 	ligaCerebritos: "/actividades/liga-cerebritos",
 	proAcademy: "/actividades/pro-academy",
 	eventos: "/actividades/eventos",
+	ranking: "/ranking",
+	interescolar: "/actividades/interescolar-cerebritos",
 };

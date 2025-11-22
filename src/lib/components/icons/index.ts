@@ -4,3 +4,7 @@ export { default as LightIcon } from "./LightIcon.svelte";
 export { default as CalendarIcon } from "./CalendarIcon.svelte";
 export { default as UsersIcon } from "./UsersIcon.svelte";
 export { default as CanaryIcon } from "./CanaryIcon.svelte";
+export { default as RightArrowIcon } from "./RightArrowIcon.svelte";
+export { default as TrophyIcon } from "./TrophyIcon.svelte";
+export { default as SchoolIcon } from "./SchoolIcon.svelte";
+export { default as RankingIcon } from "./RankingIcon.svelte";

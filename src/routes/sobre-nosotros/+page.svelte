@@ -18,6 +18,15 @@
 	];
 </script>
 
+<div class="h-full bg-white-gradient flex items-center justify-center">
+	<h1
+		class="bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent"
+	>
+		Página no disponible. Estamos trabajando en ello.
+	</h1>
+</div>
+
+<!--
 <section class="bg-white-gradient flex h-full flex-col gap-8 px-16 py-32">
 	<h1 class="text-4xl">Sobre nosotros</h1>
 
@@ -39,3 +48,4 @@
 		{/each}
 	</div>
 </section>
+-->
