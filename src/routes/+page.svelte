@@ -173,7 +173,7 @@
 			</li>
 		</ul>
 	</div>
-	<div class="grid max-h-[700px] grid-cols-1 gap-4 sm:grid-cols-2">
+	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
 		<TallerCard title="Cubos de rubik" image="/images/photos/taller_rubik.jpg" />
 		<TallerCard title="Juegos de mesa" image="/images/photos/taller_rubik_kloski.jpg" />
 		<TallerCard title="Puzzles lógicos" image="/images/photos/taller_kloski.jpg" />
@@ -190,7 +190,7 @@
 	>
 		Eventos
 	</h2>
-	<div class="grid grid-cols-3 gap-6 px-24">
+	<div class="grid md:grid-cols-3 gap-6 px-8 md:px-24">
 		<EventCard
 			title="Liga Cerebritos"
 			description="Accede a la liga de Cerebritos, donde podrás competir con todos los integrantes de Cerebritos"

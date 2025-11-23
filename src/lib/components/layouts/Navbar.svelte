@@ -112,7 +112,7 @@
 		</ul>
 	</div>
 
-	<a href="/#" class="bg-gradient hidden rounded-lg px-4 py-2 text-white hover:scale-110 md:block"
+	<a href="/#" class="bg-gradient hidden rounded-lg px-4 py-2 text-white hover:scale-105 ease-in-out md:block transition-all duration-500"
 		>Acceder</a
 	>
 </nav>
