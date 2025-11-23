@@ -56,7 +56,7 @@
 		</div>
 	</div>
 	<div class="hidden items-center justify-center lg:flex lg:px-16">
-		<img src="/images/Cerebritos_Photos/cerebritos.jpg" class="rounded-2xl" alt="" />
+		<img src="/images/photos/cerebritos.jpg" class="rounded-2xl" alt="" />
 	</div>
 </section>
 
