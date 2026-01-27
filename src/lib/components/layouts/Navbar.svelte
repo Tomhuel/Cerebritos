@@ -1,12 +1,18 @@
 <script lang="ts">
 	import { pages } from '$lib/config/pages';
 	import { menuOpen } from '$lib/stores/ui';
+	import { afterNavigate } from '$app/navigation';
 	import Dropdown from './Dropdown.svelte';
 
 	function toggleMenu() {
 		console.log($menuOpen);
 		menuOpen.set(!$menuOpen);
 	}
+
+	// Cerrar el menú móvil al cambiar de página
+	afterNavigate(() => {
+		menuOpen.set(false);
+	});
 </script>
 
 <nav
@@ -39,7 +45,7 @@
 			>
 			<a
 				href={pages.eventos}
-				class="block px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
+				class="block px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary hidden"
 				>Próximos eventos</a
 			>
 		</Dropdown>
@@ -98,7 +104,7 @@
 					<li>
 						<a
 							href={pages.eventos}
-							class="block px-8 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
+							class="block px-8 py-2 transition-colors duration-150 ease-in-out hover:text-primary hidden"
 							>Próximos eventos</a
 						>
 					</li>

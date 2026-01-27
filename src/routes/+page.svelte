@@ -2,6 +2,7 @@
 	import BenefitCard from '$lib/components/cards/BenefitCard.svelte';
 	import EventCard from '$lib/components/cards/EventCard.svelte';
 	import TallerCard from '$lib/components/cards/TallerCard.svelte';
+	import Modal from '$lib/components/ui/Modal.svelte';
 	import {
 		BrainIcon,
 		ChatIcon,
@@ -11,7 +12,7 @@
 		CanaryIcon,
 		TrophyIcon,
 		SchoolIcon,
-		RankingIcon,
+		RankingIcon
 	} from '$lib/components/icons';
 	import { pages } from '$lib/config/pages';
 
@@ -26,6 +27,70 @@
 		logros: 'logros',
 		contacto: 'contacto'
 	};
+
+	// Estado del modal
+	let modalIsOpen = $state(false);
+	let modalType = $state<'success' | 'error'>('success');
+	let modalTitle = $state('');
+	let modalMessage = $state('');
+
+	async function handleSubmit(event: Event) {
+		event.preventDefault();
+		const form = event.target as HTMLFormElement;
+		const formData = new FormData(form);
+		
+		// Mostrar loading en el botón
+		const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+		const originalText = submitButton.textContent;
+		submitButton.textContent = 'Enviando...';
+		submitButton.disabled = true;
+		
+		try {
+			const response = await fetch('/api/contact', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify({
+					name: formData.get('name'),
+					email: formData.get('email'),
+					phone: formData.get('phone'),
+					subject: formData.get('subject'),
+					message: formData.get('message'),
+				}),
+			});
+
+			if (response.ok) {
+				// Mostrar modal de éxito
+				modalType = 'success';
+				modalTitle = '¡Mensaje enviado correctamente!';
+				modalMessage = 'Gracias por contactarnos. Te responderemos lo antes posible.';
+				modalIsOpen = true;
+				form.reset();
+			} else {
+				// Mostrar modal de error
+				modalType = 'error';
+				modalTitle = 'Error al enviar el mensaje';
+				modalMessage = 'Por favor, inténtalo de nuevo más tarde.';
+				modalIsOpen = true;
+			}
+		} catch (error) {
+			console.error('Error:', error);
+			// Mostrar modal de error
+			modalType = 'error';
+			modalTitle = 'Error de conexión';
+			modalMessage = 'No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.';
+			modalIsOpen = true;
+		} finally {
+			// Restaurar botón
+			submitButton.textContent = originalText;
+			submitButton.disabled = false;
+		}
+	}
+
+	function handleModalClose() {
+		modalIsOpen = false;
+	}
 </script>
 
 <section
@@ -190,7 +255,7 @@
 	>
 		Eventos
 	</h2>
-	<div class="grid md:grid-cols-3 gap-6 px-8 md:px-24">
+	<div class="grid gap-6 px-8 md:grid-cols-3 md:px-24">
 		<EventCard
 			title="Liga Cerebritos"
 			description="Accede a la liga de Cerebritos, donde podrás competir con todos los integrantes de Cerebritos"
@@ -215,18 +280,214 @@
 	</div>
 </section>
 
-<section class="bg-reverse-white-gradient py-32 text-4xl" id={sectionIds.cerebritosProAcademy}>
-	<h2>Pro Academy</h2>
-</section>
-
-<section class="py-32 text-4xl" id={sectionIds.app}>
-	<h2>App</h2>
-</section>
+<div class="bg-white-gradient">
+	<section
+		class="flex flex-col items-center gap-8 py-16 text-center text-4xl md:py-32"
+		id={sectionIds.cerebritosProAcademy}
+	>
+		<div class="flex flex-col gap-2">
+			<h2
+				class="bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent"
+			>
+				Pro Academy
+			</h2>
+			<h3
+				class="bg-gradient [background-clip:text!important] font-space-grotesk text-3xl text-transparent"
+			>
+				Masteriza el arte del Speedcubing
+			</h3>
+			<p class="text-text-secondary text-md text-wrap">Encuentra tu mejor versión mediante el progreso.<br>Técnicas avanzadas, algoritmos profesionales y entrenamiento personalizado.</p>
+		</div>
+	</section>
+</div>
 
 <section class="py-32 text-4xl" id={sectionIds.logros}>
 	<h2>Logros</h2>
 </section>
 
-<section class="py-32 text-4xl" id={sectionIds.contacto}>
-	<h2>Contacto</h2>
+<section class="bg-white-gradient py-16 px-4 md:px-8 lg:px-16" id={sectionIds.contacto}>
+	<div class="mx-auto max-w-4xl">
+		<div class="text-center mb-12">
+			<h2 class="mb-4 bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent">
+				Contacto
+			</h2>
+			<p class="text-lg text-text-secondary">
+				¿Tienes preguntas sobre nuestros talleres o quieres saber más sobre Cerebritos? 
+				Estamos aquí para ayudarte. Envíanos un mensaje y te responderemos lo antes posible.
+			</p>
+		</div>
+
+		<div class="space-y-12">
+			<!-- Información de contacto -->
+			<div class="space-y-12">
+				<h3 class="text-2xl font-semibold text-text-primary">Información de Contacto</h3>
+				
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+					<div class="flex items-start space-x-4">
+						<div class="shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+							</svg>
+						</div>
+						<div>
+							<h4 class="font-semibold text-text-primary">Correo electrónico</h4>
+							<p class="text-text-secondary">info@cerebritos.org</p>
+						</div>
+					</div>
+
+					<div class="flex items-start space-x-4">
+						<div class="shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+							</svg>
+						</div>
+						<div>
+							<h4 class="font-semibold text-text-primary">Teléfono</h4>
+							<p class="text-text-secondary">[Número de contacto]</p>
+						</div>
+					</div>
+
+					<div class="flex items-start space-x-4">
+						<div class="shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+							</svg>
+						</div>
+						<div>
+							<h4 class="font-semibold text-text-primary">Ubicación</h4>
+							<p class="text-text-secondary">Canarias, España</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="bg-primary/5 rounded-lg p-6">
+					<h4 class="font-semibold text-text-primary mb-2">¿Prefieres hablar directamente?</h4>
+					<p class="text-text-secondary text-sm mb-4">
+						Puedes escribirnos directamente a nuestro correo o llamarnos para resolver cualquier duda sobre nuestros talleres y actividades.
+					</p>
+					<div class="flex flex-col sm:flex-row gap-3">
+						<a href="mailto:info@cerebritos.org" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-center">
+							Enviar correo
+						</a>
+						<a href="tel:[Número de contacto]" class="px-4 py-2 border border-primary text-primary rounded-lg hover:bg-primary/10 transition-colors text-center">
+							Llamar ahora
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Formulario de contacto -->
+			<div class="space-y-6">
+				<h3 class="text-2xl font-semibold text-text-primary">Envíanos un mensaje</h3>
+				
+				<form class="space-y-6" onsubmit={handleSubmit}>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+						<div>
+							<label for="name" class="block text-sm font-medium text-text-primary mb-2">
+								Nombre completo *
+							</label>
+							<input
+								type="text"
+								id="name"
+								name="name"
+								required
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-white"
+								placeholder="Tu nombre"
+							/>
+						</div>
+						
+						<div>
+							<label for="email" class="block text-sm font-medium text-text-primary mb-2">
+								Correo electrónico *
+							</label>
+							<input
+								type="email"
+								id="email"
+								name="email"
+								required
+								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-white"
+								placeholder="tu@email.com"
+							/>
+						</div>
+					</div>
+
+					<div>
+						<label for="phone" class="block text-sm font-medium text-text-primary mb-2">
+							Teléfono (opcional)
+						</label>
+						<input
+							type="tel"
+							id="phone"
+							name="phone"
+							class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-white"
+							placeholder="+34 600 000 000"
+						/>
+					</div>
+
+					<div>
+						<label for="subject" class="block text-sm font-medium text-text-primary mb-2">
+							Asunto *
+						</label>
+						<select
+							id="subject"
+							name="subject"
+							required
+							class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-white"
+						>
+							<option value="">Selecciona un motivo</option>
+							<option value="informacion">Información general</option>
+							<option value="talleres">Talleres y actividades</option>
+							<option value="inscripcion">Inscripciones</option>
+							<option value="colaboracion">Colaboración</option>
+							<option value="otro">Otro motivo</option>
+						</select>
+					</div>
+
+					<div>
+						<label for="message" class="block text-sm font-medium text-text-primary mb-2">
+							Mensaje *
+						</label>
+						<textarea
+							id="message"
+							name="message"
+							required
+							rows="5"
+							class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none bg-white"
+							placeholder="Cuéntanos cómo podemos ayudarte..."
+						></textarea>
+					</div>
+
+					<div class="flex items-start space-x-2">
+						<input
+							type="checkbox"
+							id="privacy"
+							name="privacy"
+							required
+							class="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
+						/>
+						<label for="privacy" class="text-sm text-text-secondary">
+							Acepto la <a href="/politica-privacidad" class="text-primary hover:underline">política de privacidad</a> 
+							y el <a href="/aviso-legal" class="text-primary hover:underline">aviso legal</a> *
+						</label>
+					</div>
+
+					<button
+						type="submit"
+						class="w-full px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+					>
+						Enviar mensaje
+					</button>
+				</form>
+			</div>
+		</div>
+	</div>
 </section>
+
+<!-- Modal de notificación -->
+<Modal 
+	isOpen={modalIsOpen}
+	title={modalTitle}
+	message={modalMessage}
+	type={modalType}
+/>
