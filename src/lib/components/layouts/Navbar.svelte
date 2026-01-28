@@ -21,7 +21,7 @@
 	<a href="/" class="flex items-center justify-start gap-2">
 		<img src="/logos/svg/color-no-letters.svg" class="w-10" alt="" />
 		<span
-			class="bg-gradient [background-clip:text!important] font-space-grotesk text-2xl text-transparent"
+			class="bg-gradient [background-clip:text!important] font-rubik text-2xl text-transparent"
 			>Cerebritos</span
 		>
 	</a>
@@ -36,6 +36,7 @@
 			<a
 				href={pages.proAcademy}
 				class="block px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
+				target="_blank"
 				>Cerebritos Pro Academy</a
 			>
 			<a
@@ -45,7 +46,7 @@
 			>
 			<a
 				href={pages.eventos}
-				class="block px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary hidden"
+				class="px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary hidden"
 				>Próximos eventos</a
 			>
 		</Dropdown>
@@ -91,6 +92,7 @@
 						<a
 							href={pages.proAcademy}
 							class="block px-8 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
+							target="_blank"
 							>Cerebritos Pro Academy</a
 						>
 					</li>

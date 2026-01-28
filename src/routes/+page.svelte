@@ -38,26 +38,26 @@
 		event.preventDefault();
 		const form = event.target as HTMLFormElement;
 		const formData = new FormData(form);
-		
+
 		// Mostrar loading en el botón
 		const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
 		const originalText = submitButton.textContent;
 		submitButton.textContent = 'Enviando...';
 		submitButton.disabled = true;
-		
+
 		try {
 			const response = await fetch('/api/contact', {
 				method: 'POST',
 				headers: {
-					'Content-Type': 'application/json',
+					'Content-Type': 'application/json'
 				},
 				body: JSON.stringify({
 					name: formData.get('name'),
 					email: formData.get('email'),
 					phone: formData.get('phone'),
 					subject: formData.get('subject'),
-					message: formData.get('message'),
-				}),
+					message: formData.get('message')
+				})
 			});
 
 			if (response.ok) {
@@ -100,7 +100,7 @@
 	<div class="flex items-center justify-center px-4 lg:hidden">
 		<img src="/images/photos/cerebritos.jpg" class="rounded-2xl" alt="" />
 	</div>
-	<div class="flex flex-col justify-center px-4 text-center md:px-0 md:text-left">
+	<div class="flex flex-col justify-center px-4 text-center font-rubik md:px-0 md:text-left">
 		<h1 class="text-4xl">Desarrolla las inteligencias múltiples con Cerebritos</h1>
 		<p class="mt-4 text-lg text-text-secondary">
 			Impulsamos el aprendizaje a través del cubo de Rubik y juegos de mesa, fomentando el
@@ -131,7 +131,7 @@
 		id={sectionIds.queEsCerebritos}
 	>
 		<h2
-			class="bg-gradient [background-clip:text!important] text-center font-space-grotesk text-4xl text-transparent"
+			class="bg-gradient [background-clip:text!important] text-center font-rubik text-4xl text-transparent"
 		>
 			¿Qué es Cerebritos?
 		</h2>
@@ -147,7 +147,7 @@
 	<div id={sectionIds.beneficios} class="flex flex-col items-center justify-start gap-4">
 		<div class="mb-4 flex flex-col gap-4 px-8 md:px-32">
 			<h2
-				class="bg-gradient [background-clip:text!important] text-center font-space-grotesk text-4xl text-transparent"
+				class="bg-gradient [background-clip:text!important] text-center font-rubik text-4xl text-transparent"
 			>
 				Beneficios
 			</h2>
@@ -192,9 +192,7 @@
 	id={sectionIds.talleres}
 >
 	<div class="flex flex-col items-center justify-center text-center lg:items-start lg:text-left">
-		<h2
-			class="bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent"
-		>
+		<h2 class="bg-gradient [background-clip:text!important] font-rubik text-4xl text-transparent">
 			Talleres
 		</h2>
 		<p class="mb-3 text-lg text-text-secondary">
@@ -250,9 +248,7 @@
 	class="flex flex-col items-center gap-8 bg-white py-16 text-center text-4xl md:py-32"
 	id={sectionIds.eventos}
 >
-	<h2
-		class="bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent"
-	>
+	<h2 class="bg-gradient [background-clip:text!important] font-rubik text-4xl text-transparent">
 		Eventos
 	</h2>
 	<div class="grid gap-6 px-8 md:grid-cols-3 md:px-24">
@@ -282,22 +278,27 @@
 
 <div class="bg-white-gradient">
 	<section
-		class="flex flex-col items-center gap-8 py-16 text-center text-4xl md:py-32"
+		class="flex flex-col items-center gap-12 py-16 text-center text-4xl md:py-32"
 		id={sectionIds.cerebritosProAcademy}
 	>
 		<div class="flex flex-col gap-2">
-			<h2
-				class="bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent"
-			>
+			<h2 class="bg-gradient [background-clip:text!important] font-rubik text-4xl text-transparent">
 				Pro Academy
 			</h2>
-			<h3
-				class="bg-gradient [background-clip:text!important] font-space-grotesk text-3xl text-transparent"
-			>
+			<h3 class="bg-gradient [background-clip:text!important] font-rubik text-3xl text-transparent">
 				Masteriza el arte del Speedcubing
 			</h3>
-			<p class="text-text-secondary text-md text-wrap">Encuentra tu mejor versión mediante el progreso.<br>Técnicas avanzadas, algoritmos profesionales y entrenamiento personalizado.</p>
+			<p class="text-md text-wrap text-text-secondary">
+				Encuentra tu mejor versión mediante el progreso.<br />Técnicas avanzadas, algoritmos
+				profesionales y entrenamiento personalizado.
+			</p>
 		</div>
+		<a
+			href={pages.proAcademy}
+			target="_blank"
+			class="w-full rounded-lg bg-primary/70 px-4 py-2 text-3xl text-center text-white transition-colors duration-150 ease-in-out hover:bg-primary/90 lg:w-auto"
+			>Quiero ser Pro</a
+		>
 	</section>
 </div>
 
@@ -305,15 +306,17 @@
 	<h2>Logros</h2>
 </section>
 
-<section class="bg-white-gradient py-16 px-4 md:px-8 lg:px-16" id={sectionIds.contacto}>
+<section class="bg-white-gradient px-4 py-16 md:px-8 lg:px-16" id={sectionIds.contacto}>
 	<div class="mx-auto max-w-4xl">
-		<div class="text-center mb-12">
-			<h2 class="mb-4 bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent">
+		<div class="mb-12 text-center">
+			<h2
+				class="bg-gradient mb-4 [background-clip:text!important] font-rubik text-4xl text-transparent"
+			>
 				Contacto
 			</h2>
 			<p class="text-lg text-text-secondary">
-				¿Tienes preguntas sobre nuestros talleres o quieres saber más sobre Cerebritos? 
-				Estamos aquí para ayudarte. Envíanos un mensaje y te responderemos lo antes posible.
+				¿Tienes preguntas sobre nuestros talleres o quieres saber más sobre Cerebritos? Estamos aquí
+				para ayudarte. Envíanos un mensaje y te responderemos lo antes posible.
 			</p>
 		</div>
 
@@ -321,12 +324,24 @@
 			<!-- Información de contacto -->
 			<div class="space-y-12">
 				<h3 class="text-2xl font-semibold text-text-primary">Información de Contacto</h3>
-				
-				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+				<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 					<div class="flex items-start space-x-4">
-						<div class="shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+						<div
+							class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10"
+						>
+							<svg
+								class="h-6 w-6 text-primary"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+								/>
 							</svg>
 						</div>
 						<div>
@@ -336,9 +351,21 @@
 					</div>
 
 					<div class="flex items-start space-x-4">
-						<div class="shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+						<div
+							class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10"
+						>
+							<svg
+								class="h-6 w-6 text-primary"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+								/>
 							</svg>
 						</div>
 						<div>
@@ -348,10 +375,27 @@
 					</div>
 
 					<div class="flex items-start space-x-4">
-						<div class="shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+						<div
+							class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10"
+						>
+							<svg
+								class="h-6 w-6 text-primary"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+								/>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+								/>
 							</svg>
 						</div>
 						<div>
@@ -361,16 +405,23 @@
 					</div>
 				</div>
 
-				<div class="bg-primary/5 rounded-lg p-6">
-					<h4 class="font-semibold text-text-primary mb-2">¿Prefieres hablar directamente?</h4>
-					<p class="text-text-secondary text-sm mb-4">
-						Puedes escribirnos directamente a nuestro correo o llamarnos para resolver cualquier duda sobre nuestros talleres y actividades.
+				<div class="rounded-lg bg-primary/5 p-6">
+					<h4 class="mb-2 font-semibold text-text-primary">¿Prefieres hablar directamente?</h4>
+					<p class="mb-4 text-sm text-text-secondary">
+						Puedes escribirnos directamente a nuestro correo o llamarnos para resolver cualquier
+						duda sobre nuestros talleres y actividades.
 					</p>
-					<div class="flex flex-col sm:flex-row gap-3">
-						<a href="mailto:info@cerebritos.org" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-center">
+					<div class="flex flex-col gap-3 sm:flex-row">
+						<a
+							href="mailto:info@cerebritos.org"
+							class="rounded-lg bg-primary px-4 py-2 text-center text-white transition-colors hover:bg-primary/90"
+						>
 							Enviar correo
 						</a>
-						<a href="tel:[Número de contacto]" class="px-4 py-2 border border-primary text-primary rounded-lg hover:bg-primary/10 transition-colors text-center">
+						<a
+							href="tel:[Número de contacto]"
+							class="rounded-lg border border-primary px-4 py-2 text-center text-primary transition-colors hover:bg-primary/10"
+						>
 							Llamar ahora
 						</a>
 					</div>
@@ -380,11 +431,11 @@
 			<!-- Formulario de contacto -->
 			<div class="space-y-6">
 				<h3 class="text-2xl font-semibold text-text-primary">Envíanos un mensaje</h3>
-				
+
 				<form class="space-y-6" onsubmit={handleSubmit}>
-					<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+					<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 						<div>
-							<label for="name" class="block text-sm font-medium text-text-primary mb-2">
+							<label for="name" class="mb-2 block text-sm font-medium text-text-primary">
 								Nombre completo *
 							</label>
 							<input
@@ -392,13 +443,13 @@
 								id="name"
 								name="name"
 								required
-								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-white"
+								class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 transition-colors focus:border-transparent focus:ring-2 focus:ring-primary"
 								placeholder="Tu nombre"
 							/>
 						</div>
-						
+
 						<div>
-							<label for="email" class="block text-sm font-medium text-text-primary mb-2">
+							<label for="email" class="mb-2 block text-sm font-medium text-text-primary">
 								Correo electrónico *
 							</label>
 							<input
@@ -406,34 +457,34 @@
 								id="email"
 								name="email"
 								required
-								class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-white"
+								class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 transition-colors focus:border-transparent focus:ring-2 focus:ring-primary"
 								placeholder="tu@email.com"
 							/>
 						</div>
 					</div>
 
 					<div>
-						<label for="phone" class="block text-sm font-medium text-text-primary mb-2">
+						<label for="phone" class="mb-2 block text-sm font-medium text-text-primary">
 							Teléfono (opcional)
 						</label>
 						<input
 							type="tel"
 							id="phone"
 							name="phone"
-							class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-white"
+							class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 transition-colors focus:border-transparent focus:ring-2 focus:ring-primary"
 							placeholder="+34 600 000 000"
 						/>
 					</div>
 
 					<div>
-						<label for="subject" class="block text-sm font-medium text-text-primary mb-2">
+						<label for="subject" class="mb-2 block text-sm font-medium text-text-primary">
 							Asunto *
 						</label>
 						<select
 							id="subject"
 							name="subject"
 							required
-							class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors bg-white"
+							class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 transition-colors focus:border-transparent focus:ring-2 focus:ring-primary"
 						>
 							<option value="">Selecciona un motivo</option>
 							<option value="informacion">Información general</option>
@@ -445,7 +496,7 @@
 					</div>
 
 					<div>
-						<label for="message" class="block text-sm font-medium text-text-primary mb-2">
+						<label for="message" class="mb-2 block text-sm font-medium text-text-primary">
 							Mensaje *
 						</label>
 						<textarea
@@ -453,7 +504,7 @@
 							name="message"
 							required
 							rows="5"
-							class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none bg-white"
+							class="w-full resize-none rounded-lg border border-gray-300 bg-white px-4 py-3 transition-colors focus:border-transparent focus:ring-2 focus:ring-primary"
 							placeholder="Cuéntanos cómo podemos ayudarte..."
 						></textarea>
 					</div>
@@ -464,17 +515,19 @@
 							id="privacy"
 							name="privacy"
 							required
-							class="mt-1 w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
+							class="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
 						/>
 						<label for="privacy" class="text-sm text-text-secondary">
-							Acepto la <a href="/politica-privacidad" class="text-primary hover:underline">política de privacidad</a> 
+							Acepto la <a href="/politica-privacidad" class="text-primary hover:underline"
+								>política de privacidad</a
+							>
 							y el <a href="/aviso-legal" class="text-primary hover:underline">aviso legal</a> *
 						</label>
 					</div>
 
 					<button
 						type="submit"
-						class="w-full px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+						class="w-full rounded-lg bg-primary px-6 py-3 font-medium text-white transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
 					>
 						Enviar mensaje
 					</button>
@@ -485,9 +538,4 @@
 </section>
 
 <!-- Modal de notificación -->
-<Modal 
-	isOpen={modalIsOpen}
-	title={modalTitle}
-	message={modalMessage}
-	type={modalType}
-/>
+<Modal isOpen={modalIsOpen} title={modalTitle} message={modalMessage} type={modalType} />

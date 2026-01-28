@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
 	import { pages } from '$lib/config/pages';
 
 	// Estados para las preferencias de cookies

@@ -15,7 +15,7 @@
 			<span class="text-text-primary">Política de Cookies</span>
 		</nav>
 
-		<h1 class="mb-8 bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent">
+		<h1 class="mb-8 bg-gradient [background-clip:text!important] font-rubik text-4xl text-transparent">
 			Política de Cookies
 		</h1>
 

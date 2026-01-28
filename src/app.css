@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
@@ -12,7 +13,8 @@
 
     --text-md: 1rem;
     
-    --font-space-grotesk: "Space Grotesk", sans-serif;
+    --font-rubik: "Space Grotesk", sans-serif;
+    --font-rubik: "Rubik", sans-serif;
 }
 
 :root {

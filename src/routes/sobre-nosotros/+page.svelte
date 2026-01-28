@@ -20,7 +20,7 @@
 
 <div class="h-full bg-white-gradient flex items-center justify-center">
 	<h1
-		class="bg-gradient [background-clip:text!important] font-space-grotesk text-4xl text-transparent"
+		class="bg-gradient [background-clip:text!important] font-rubik text-4xl text-transparent"
 	>
 		Página no disponible. Estamos trabajando en ello.
 	</h1>
@@ -38,7 +38,7 @@
 				<img src={member.image} class="w-full rounded-full p-5 aspect-square object-cover" alt="" />
 				<div class="flex flex-col items-center justify-center py-3">
 					<h2
-						class="bg-gradient [background-clip:text!important] font-space-grotesk text-lg text-transparent"
+						class="bg-gradient [background-clip:text!important] font-rubik text-lg text-transparent"
 					>
 						{member.name}
 					</h2>
