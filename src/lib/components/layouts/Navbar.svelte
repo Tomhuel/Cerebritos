@@ -112,7 +112,8 @@
 					</li>
 				</ul>
 			</li>
-			<li class="pt-4">
+			<!-- quitar el hidden, para cuando la app esté hecha -->
+			<li class="pt-4 hidden">
 				<a href="/#" class="bg-gradient mx-16 block rounded-lg px-4 py-2 text-center text-white"
 					>Acceder</a
 				>
@@ -120,7 +121,8 @@
 		</ul>
 	</div>
 
-	<a href="/#" class="bg-gradient hidden rounded-lg px-4 py-2 text-white hover:scale-105 ease-in-out md:block transition-all duration-500"
+	<!-- falta el md:block, pero para cuando esté la app -->
+	<a href="/#" class="bg-gradient hidden rounded-lg px-4 py-2 text-white hover:scale-105 ease-in-out transition-all duration-500"
 		>Acceder</a
 	>
 </nav>

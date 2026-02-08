@@ -419,7 +419,7 @@
 							Enviar correo
 						</a>
 						<a
-							href="tel:[Número de contacto]"
+							href="tel:+34618940866"
 							class="rounded-lg border border-primary px-4 py-2 text-center text-primary transition-colors hover:bg-primary/10"
 						>
 							Llamar ahora
