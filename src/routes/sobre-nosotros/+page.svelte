@@ -18,6 +18,11 @@
 	];
 </script>
 
+<svelte:head>
+	<title>Sobre Nosotros - Cerebritos</title>
+	<meta name="description" content="Conoce al equipo de Cerebritos y nuestra misión para promover el desarrollo cognitivo en las Islas Canarias." />
+</svelte:head>
+
 <div class="h-full bg-white-gradient flex items-center justify-center">
 	<h1
 		class="bg-gradient [background-clip:text!important] font-rubik text-4xl text-transparent"

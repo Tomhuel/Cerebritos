@@ -93,6 +93,11 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Cerebritos - Asociación sin ánimo de lucro</title>
+	<meta name="description" content="Cerebritos es una asociación sin ánimo de lucro que promueve el desarrollo cognitivo a través de actividades educativas y lúdicas en las Islas Canarias." />
+</svelte:head>
+
 <section
 	class="bg-white-gradient grid gap-8 py-16 md:gap-4 md:px-32 lg:grid-cols-2 lg:py-32"
 	id={sectionIds.inicio}
@@ -183,15 +188,6 @@
 					<ChatIcon width="36" classname="text-primary/75" />
 				{/snippet}
 			</BenefitCard>
-		</div>
-	</div>
-</section>
-
-<section
-	class="bg-reverse-white-gradient grid-col-1 grid gap-8 px-4 py-16 text-4xl md:px-16 md:py-32 lg:grid-cols-2"
-	id={sectionIds.talleres}
->
-	<div class="flex flex-col items-center justify-center text-center lg:items-start lg:text-left">
 		<h2 class="bg-gradient [background-clip:text!important] font-rubik text-4xl text-transparent">
 			Talleres
 		</h2>

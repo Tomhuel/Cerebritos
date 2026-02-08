@@ -123,6 +123,11 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Interescolar Cerebritos - Cerebritos</title>
+	<meta name="description" content="Participa en Interescolar Cerebritos, el reto educativo que despierta el talento y la creatividad de los centros del Archipiélago Canario." />
+</svelte:head>
+
 <!-- Sección 1 · Carrusel de imágenes como fondo -->
 <section class="relative flex min-h-screen items-center justify-center overflow-hidden">
 	<!-- Carrusel de fondo -->
