@@ -1,5 +1,6 @@
 <script lang="ts">
 	import FlipCard from '$lib/components/ui/FlipCard.svelte';
+	import FloatingShapes from '$lib/components/ui/FloatingShapes.svelte';
 
 	// Estado del modal
 	let modalIsOpen = $state(false);
@@ -23,11 +24,36 @@
 	// Estado del carrusel - automático
 	let currentSlide = $state(0);
 	const carouselImages = [
-		'/images/photos/CEREBRITOS LAGO MARTIANEZ (1).jpg',
-		'/images/photos/CEREBRITOS LAGO MARTIANEZ (85).jpg',
-		'/images/photos/CEREBRITOS LAGO MARTIANEZ (93).jpg',
-		'/images/photos/CEREBRITOS LAGO MARTIANEZ (48).jpg',
-		'/images/photos/CEREBRITOS LAGO MARTIANEZ (36).jpg'
+		{
+			large: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (1)_1920w.jpg',
+			medium: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (1)_768w.jpg',
+			thumb: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (1)_thumb.jpg',
+			alt: 'Interescolar Cerebritos 1'
+		},
+		{
+			large: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (85)_1920w.jpg',
+			medium: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (85)_768w.jpg',
+			thumb: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (85)_thumb.jpg',
+			alt: 'Interescolar Cerebritos 2'
+		},
+		{
+			large: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (93)_1920w.jpg',
+			medium: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (93)_768w.jpg',
+			thumb: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (93)_thumb.jpg',
+			alt: 'Interescolar Cerebritos 3'
+		},
+		{
+			large: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (48)_1920w.jpg',
+			medium: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (48)_768w.jpg',
+			thumb: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (48)_thumb.jpg',
+			alt: 'Interescolar Cerebritos 4'
+		},
+		{
+			large: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (36)_1920w.jpg',
+			medium: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (36)_768w.jpg',
+			thumb: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (36)_thumb.jpg',
+			alt: 'Interescolar Cerebritos 5'
+		}
 	];
 
 	$effect(() => {
@@ -56,6 +82,46 @@
 		}, 3000); // Cambiar cada 3 segundos
 
 		return () => clearInterval(interval);
+	});
+
+	// Lazy loading para imágenes del carrusel
+	$effect(() => {
+		const loadImages = () => {
+			const images = document.querySelectorAll('img[data-src]');
+			
+			images.forEach(img => {
+				const imgElement = img as HTMLImageElement;
+				const rect = imgElement.getBoundingClientRect();
+				
+				// Cargar imágenes visibles o próximas a ser visibles
+				if (rect.top < window.innerHeight + 200 && rect.bottom > -200) {
+					const isMobile = window.innerWidth < 768;
+					const newSrc = isMobile ? imgElement.dataset.srcMedium : imgElement.dataset.src;
+					
+					if (newSrc && imgElement.src !== newSrc) {
+						// Crear nueva imagen para precargar
+						const newImg = new Image();
+						newImg.onload = () => {
+							imgElement.src = newSrc;
+							imgElement.classList.add('loaded');
+						};
+						newImg.src = newSrc;
+					}
+				}
+			});
+		};
+
+		// Cargar imágenes iniciales
+		loadImages();
+		
+		// Escuchar cambios de tamaño y scroll
+		window.addEventListener('resize', loadImages);
+		window.addEventListener('scroll', loadImages);
+
+		return () => {
+			window.removeEventListener('resize', loadImages);
+			window.removeEventListener('scroll', loadImages);
+		};
 	});
 
 	function toggleCard(cardId: string) {
@@ -139,9 +205,12 @@
 				class:opacity-100={index === currentSlide}
 			>
 				<img
-					src={image}
-					alt="Interescolar Cerebritos {index + 1}"
-					class="h-full w-full object-cover"
+					src={image.thumb}
+					data-src={image.large}
+					data-src-medium={image.medium}
+					alt={image.alt}
+					class="h-full w-full object-cover transition-all duration-300"
+					loading="lazy"
 				/>
 				<!-- Overlay oscuro para mejor legibilidad -->
 				<div class="absolute inset-0 bg-black/40"></div>
@@ -170,8 +239,14 @@
 </section>
 
 <!-- Sección 2 · ¿Qué es Interescolar Cerebritos? -->
-<section class="bg-white py-20 md:py-32">
-	<div class="container mx-auto px-4">
+<section class="relative overflow-hidden py-20 md:py-32">
+	<!-- Fondo sutil -->
+	<div class="absolute inset-0 bg-gradient-to-br from-white to-gray-50"></div>
+	
+	<!-- Formas geométricas flotantes -->
+	<FloatingShapes shapes={5} opacity={0.08} mobileOpacity={0.05} colors={['primary', 'secondary']} useThemeColors={true} useGradient={true} />
+	
+	<div class="relative z-10 container mx-auto px-4">
 		<div class="mx-auto max-w-4xl text-center">
 			<h2 class="mb-8 font-rubik text-3xl font-bold text-gray-900 md:text-4xl">
 				¿Qué es Interescolar Cerebritos?
@@ -190,8 +265,14 @@
 </section>
 
 <!-- Sección 3 · Centros educativos participantes -->
-<section class="bg-primary py-20 md:py-32">
-	<div class="container mx-auto px-4">
+<section class="relative overflow-hidden py-20 md:py-32">
+	<!-- Fondo -->
+	<div class="absolute inset-0 bg-primary"></div>
+	
+	<!-- Formas geométricas flotantes -->
+	<FloatingShapes shapes={7} opacity={0.85} mobileOpacity={0.85} colors={['white']} useThemeColors={true} useGradient={true} />
+	
+	<div class="relative z-10 container mx-auto px-4">
 		<div class="text-center text-white">
 			<h2 class="mb-8 font-rubik text-3xl font-bold text-white md:text-4xl">
 				Centros educativos participantes
@@ -211,8 +292,9 @@
 </section>
 
 <!-- Sección 4 · ¿Cómo funciona Interescolar Cerebritos? -->
-<section class="bg-white py-20 md:py-32">
-	<div class="container mx-auto px-4">
+<section class="relative overflow-hidden py-20 md:py-32">
+	
+	<div class="relative z-10 container mx-auto px-4">
 		<div class="mx-auto max-w-4xl text-center">
 			<h2 class="mb-12 text-center font-rubik text-3xl font-bold text-gray-900 md:text-4xl">
 				¿Cómo funciona Interescolar Cerebritos?
@@ -333,8 +415,14 @@
 </section>
 
 <!-- Sección 6 · Beneficios para los centros educativos -->
-<section class="bg-white py-20 md:py-32">
-	<div class="container mx-auto px-4">
+<section class="relative overflow-hidden py-20 md:py-32">
+	<!-- Fondo sutil -->
+	<div class="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-white"></div>
+	
+	<!-- Formas geométricas flotantes con colores temáticos -->
+	<FloatingShapes shapes={11} opacity={0.50} mobileOpacity={0.7} colors={['primary']} useThemeColors={true} useGradient={false}/>
+	
+	<div class="relative z-10 container mx-auto px-4">
 		<h2 class="mb-16 text-center font-rubik text-3xl font-bold text-gray-900 md:text-4xl">
 			Beneficios para los centros educativos
 		</h2>
@@ -450,8 +538,14 @@
 </section>
 
 <!-- Sección 7 · Inscripción -->
-<section id="inscripcion" class="bg-primary py-20 md:py-32">
-	<div class="container mx-auto px-4">
+<section id="inscripcion" class="relative overflow-hidden py-20 md:py-32">
+	<!-- Fondo -->
+	<div class="absolute inset-0 bg-primary"></div>
+	
+	<!-- Formas geométricas flotantes -->
+	<FloatingShapes shapes={11} opacity={0.85} mobileOpacity={0.85} colors={['white']} useThemeColors={true} useGradient={false} />
+	
+	<div class="relative z-10 container mx-auto px-4">
 		<div class="mx-auto max-w-2xl">
 			<div class="text-center text-white">
 				<h2 class="mb-8 font-rubik text-3xl font-bold text-white md:text-4xl">Inscripción</h2>
@@ -594,6 +688,18 @@
 {/if}
 
 <style>
+	/* Optimización de imágenes del carrusel */
+	img[data-src] {
+		filter: blur(5px);
+		transform: scale(1.05);
+		transition: all 0.3s ease-out;
+	}
+	
+	img[data-src].loaded {
+		filter: blur(0);
+		transform: scale(1);
+	}
+
 	.flip-card {
 		background-color: transparent;
 		width: 100%;

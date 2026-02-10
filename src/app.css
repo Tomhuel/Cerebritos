@@ -20,6 +20,12 @@
 :root {
     --color-brand-blue: #7dbae4;
     --color-brand-green: #039060;
+    
+    /* Variables RGB para las formas flotantes */
+    --color-primary-rgb: 0, 141, 151; /* #008d97 */
+    --color-secondary-rgb: 125, 186, 228; /* #7dbae4 */
+    --color-tertiary-rgb: 3, 144, 96; /* #039060 */
+    --color-accent-rgb: 255, 107, 107; /* Un rojo acento */
 }
 
 /* background gradient */
