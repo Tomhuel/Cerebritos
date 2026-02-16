@@ -1,6 +1,7 @@
 <script lang="ts">
 	import FlipCard from '$lib/components/ui/cards/FlipCard.svelte';
 	import FloatingShapes from '$lib/components/ui/FloatingShapes.svelte';
+	import { pages } from '$lib/config/pages';
 
 	// Estado del modal
 	let modalIsOpen = $state(false);
@@ -37,7 +38,7 @@
 	}
 
 	function updateParticipantField(index: number, field: 'name' | 'age' | 'grade', value: string) {
-		formData.participants = formData.participants.map((p, i) => 
+		formData.participants = formData.participants.map((p, i) =>
 			i === index ? { ...p, [field]: value } : p
 		);
 	}
@@ -233,7 +234,7 @@
 					data-src={image.large}
 					data-src-medium={image.medium}
 					alt={image.alt}
-					class="h-full w-full object-cover transition-all duration-300 blur-sm loaded:blur-0"
+					class="loaded:blur-0 h-full w-full object-cover blur-sm transition-all duration-300"
 					loading="lazy"
 				/>
 				<!-- Overlay oscuro para mejor legibilidad -->
@@ -340,6 +341,13 @@
 					puntuación más alta pasarán a la siguiente ronda, avanzando progresivamente hasta la fase
 					final del concurso.
 				</p>
+				<a
+					href={pages.normativaCampeonato}
+					class="inline-flex items-center justify-center rounded-lg border-2 bg-primary px-8 py-4 text-lg font-semibold text-white no-underline transition-all hover:bg-primary/80 hover:underline hover:shadow-lg"
+					target="_blank"
+				>
+					Ver normativa
+				</a>
 			</div>
 		</div>
 	</div>
@@ -353,7 +361,7 @@
 		<h2 class="mb-16 text-center font-rubik text-3xl font-bold text-white md:text-4xl">
 			Categorías
 		</h2>
-		<p class="mx-auto mb-12 max-w-3xl text-lg text-white/90 md:text-xl text-center">
+		<p class="mx-auto mb-12 max-w-3xl text-center text-lg text-white/90 md:text-xl">
 			En esta primera edición de Interescolar Cerebritos, haremos retos en la que será indispensable
 			el uso de cubos de Rubik 3x3x3, separados en las siguientes categorías:
 		</p>
@@ -449,7 +457,9 @@
 </section>
 
 <!-- Sección 6 · Beneficios para los centros educativos -->
-<section class="relative overflow-hidden bg-gradient-to-br from-white via-gray-50 to-white py-20 md:py-32">
+<section
+	class="relative overflow-hidden bg-gradient-to-br from-white via-gray-50 to-white py-20 md:py-32"
+>
 	<!-- Formas geométricas flotantes con colores temáticos -->
 	<FloatingShapes
 		shapes={11}
@@ -658,7 +668,7 @@
 										<button
 											type="button"
 											onclick={() => removeParticipant(index)}
-											class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white font-medium text-sm rounded-lg transition-colors"
+											class="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700"
 										>
 											Eliminar
 										</button>
@@ -674,7 +684,7 @@
 											id="name-{index}"
 											bind:value={formData.participants[index].name}
 											required
-											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm"
+											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
 											placeholder="Nombre del participante"
 										/>
 									</div>
@@ -689,7 +699,7 @@
 											required
 											min="6"
 											max="18"
-											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm"
+											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
 											placeholder="Edad"
 										/>
 									</div>
@@ -701,7 +711,7 @@
 											id="grade-{index}"
 											bind:value={formData.participants[index].grade}
 											required
-											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm"
+											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
 										>
 											<option value="">Selecciona curso</option>
 											<option value="1º Primaria">1º Primaria</option>
@@ -723,7 +733,7 @@
 							<button
 								type="button"
 								onclick={addParticipant}
-								class="w-full rounded-lg border-2 border-dashed border-white/50 px-4 py-3 text-white hover:border-white hover:bg-white/10 transition-colors font-medium"
+								class="w-full rounded-lg border-2 border-dashed border-white/50 px-4 py-3 font-medium text-white transition-colors hover:border-white hover:bg-white/10"
 							>
 								+ Añadir participante
 							</button>
