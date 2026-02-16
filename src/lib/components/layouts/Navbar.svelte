@@ -21,8 +21,8 @@
 	<a href="/" class="flex items-center justify-start gap-2">
 		<img src="/logos/svg/color-no-letters.svg" class="w-10" alt="" />
 		<span
-			class="bg-gradient [background-clip:text!important] font-rubik text-2xl text-transparent"
-			>Cerebritos</span
+			class="bg-gradient [background-clip:text!important] font-cerebritos text-2xl text-transparent"
+			>cerebritos_</span
 		>
 	</a>
 	<div class="hidden w-full items-center justify-start gap-4 px-16 text-gray-800 md:flex">
