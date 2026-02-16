@@ -20,7 +20,7 @@
 	<div class="flex flex-col gap-2">
 		<h3 class="text-lg text-primary">Contacto</h3>
 		<ol class="flex flex-col gap-1">
-			<li><a href="/#" class="text-sm text-gray-600 hover:underline">info@cerebritos.org</a></li>
+			<li><a href="/#" class="text-sm text-gray-600 hover:underline">es.cerebritos@gmail.com</a></li>
 			<li><a href="/#" class="text-sm text-gray-600 hover:underline">+34 618 94 08 66</a></li>
 			<li class="flex gap-2">
                 <!-- RRSS Icons-->

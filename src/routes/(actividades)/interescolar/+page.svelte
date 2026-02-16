@@ -1,5 +1,5 @@
 <script lang="ts">
-	import FlipCard from '$lib/components/ui/FlipCard.svelte';
+	import FlipCard from '$lib/components/ui/cards/FlipCard.svelte';
 	import FloatingShapes from '$lib/components/ui/FloatingShapes.svelte';
 
 	// Estado del modal
@@ -13,13 +13,34 @@
 		schoolName: '',
 		municipality: '',
 		island: '',
-		participants: '',
+		participants: [] as Array<{
+			name: string;
+			age: string;
+			grade: string;
+		}>, // Array para múltiples participantes con datos completos
 		category: '',
 		consent: false
 	});
 
 	// Estado para las tarjetas flip
 	let flippedCards = $state<{ [key: string]: boolean }>({});
+
+	// Funciones para manejar participantes
+	function addParticipant() {
+		if (formData.participants.length < 4) {
+			formData.participants = [...formData.participants, { name: '', age: '', grade: '' }];
+		}
+	}
+
+	function removeParticipant(index: number) {
+		formData.participants = formData.participants.filter((_, i) => i !== index);
+	}
+
+	function updateParticipantField(index: number, field: 'name' | 'age' | 'grade', value: string) {
+		formData.participants = formData.participants.map((p, i) => 
+			i === index ? { ...p, [field]: value } : p
+		);
+	}
 
 	// Estado del carrusel - automático
 	let currentSlide = $state(0);
@@ -88,16 +109,16 @@
 	$effect(() => {
 		const loadImages = () => {
 			const images = document.querySelectorAll('img[data-src]');
-			
-			images.forEach(img => {
+
+			images.forEach((img) => {
 				const imgElement = img as HTMLImageElement;
 				const rect = imgElement.getBoundingClientRect();
-				
+
 				// Cargar imágenes visibles o próximas a ser visibles
 				if (rect.top < window.innerHeight + 200 && rect.bottom > -200) {
 					const isMobile = window.innerWidth < 768;
 					const newSrc = isMobile ? imgElement.dataset.srcMedium : imgElement.dataset.src;
-					
+
 					if (newSrc && imgElement.src !== newSrc) {
 						// Crear nueva imagen para precargar
 						const newImg = new Image();
@@ -113,7 +134,7 @@
 
 		// Cargar imágenes iniciales
 		loadImages();
-		
+
 		// Escuchar cambios de tamaño y scroll
 		window.addEventListener('resize', loadImages);
 		window.addEventListener('scroll', loadImages);
@@ -162,7 +183,7 @@
 					schoolName: '',
 					municipality: '',
 					island: '',
-					participants: '',
+					participants: [], // Resetear a array vacío de objetos
 					category: '',
 					consent: false
 				};
@@ -191,7 +212,10 @@
 
 <svelte:head>
 	<title>Interescolar Cerebritos - Cerebritos</title>
-	<meta name="description" content="Participa en Interescolar Cerebritos, el reto educativo que despierta el talento y la creatividad de los centros del Archipiélago Canario." />
+	<meta
+		name="description"
+		content="Participa en Interescolar Cerebritos, el reto educativo que despierta el talento y la creatividad de los centros del Archipiélago Canario."
+	/>
 </svelte:head>
 
 <!-- Sección 1 · Carrusel de imágenes como fondo -->
@@ -209,7 +233,7 @@
 					data-src={image.large}
 					data-src-medium={image.medium}
 					alt={image.alt}
-					class="h-full w-full object-cover transition-all duration-300"
+					class="h-full w-full object-cover transition-all duration-300 blur-sm loaded:blur-0"
 					loading="lazy"
 				/>
 				<!-- Overlay oscuro para mejor legibilidad -->
@@ -225,8 +249,7 @@
 				Interescolar Cerebritos
 			</h1>
 			<p class="mx-auto mb-8 max-w-3xl text-lg text-white/90 md:text-xl lg:text-2xl">
-				El reto educativo que despierta el talento y la creatividad de los centros del Archipiélago
-				Canario.
+				La competición educativa que despierta mentes brillantes.
 			</p>
 			<a
 				href="#inscripcion"
@@ -239,40 +262,48 @@
 </section>
 
 <!-- Sección 2 · ¿Qué es Interescolar Cerebritos? -->
-<section class="relative overflow-hidden py-20 md:py-32">
-	<!-- Fondo sutil -->
-	<div class="absolute inset-0 bg-gradient-to-br from-white to-gray-50"></div>
-	
+<section class="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 py-20 md:py-32">
 	<!-- Formas geométricas flotantes -->
-	<FloatingShapes shapes={5} opacity={0.08} mobileOpacity={0.05} colors={['primary', 'secondary']} useThemeColors={true} useGradient={true} />
-	
-	<div class="relative z-10 container mx-auto px-4">
+	<FloatingShapes
+		shapes={7}
+		opacity={0.8}
+		mobileOpacity={0.8}
+		colors={['primary']}
+		useThemeColors={true}
+		useGradient={false}
+	/>
+
+	<div class="container mx-auto px-4">
 		<div class="mx-auto max-w-4xl text-center">
 			<h2 class="mb-8 font-rubik text-3xl font-bold text-gray-900 md:text-4xl">
 				¿Qué es Interescolar Cerebritos?
 			</h2>
 			<p class="text-lg leading-relaxed text-gray-600 md:text-xl">
-				Interescolar Cerebritos es un concurso educativo en el que centros escolares de todo el
-				Archipiélago Canario ponen a prueba su ingenio y creatividad.
+				Interescolar Cerebritos es un concurso educativo que reúne a centros escolares para poner a
+				prueba el ingenio y la creatividad del alumnado.
 			</p>
 			<p class="mt-4 text-lg leading-relaxed text-gray-600 md:text-xl">
-				A través de puzzles, retos y juegos educativos, el alumnado participa en actividades
-				diseñadas para estimular las inteligencias múltiples, fomentar el trabajo en equipo y
-				aprender de una forma divertida y motivadora.
+				A través de puzzles, retos y juegos educativos, los estudiantes participan en actividades
+				diseñadas para estimular inteligencias múltiples, fomentar el trabajo en equipo y aprender
+				de una forma divertida y motivadora.
 			</p>
 		</div>
 	</div>
 </section>
 
 <!-- Sección 3 · Centros educativos participantes -->
-<section class="relative overflow-hidden py-20 md:py-32">
-	<!-- Fondo -->
-	<div class="absolute inset-0 bg-primary"></div>
-	
+<section class="relative overflow-hidden bg-primary py-20 md:py-32">
 	<!-- Formas geométricas flotantes -->
-	<FloatingShapes shapes={7} opacity={0.85} mobileOpacity={0.85} colors={['white']} useThemeColors={true} useGradient={true} />
-	
-	<div class="relative z-10 container mx-auto px-4">
+	<FloatingShapes
+		shapes={7}
+		opacity={0.85}
+		mobileOpacity={0.85}
+		colors={['white']}
+		useThemeColors={true}
+		useGradient={true}
+	/>
+
+	<div class="container mx-auto px-4">
 		<div class="text-center text-white">
 			<h2 class="mb-8 font-rubik text-3xl font-bold text-white md:text-4xl">
 				Centros educativos participantes
@@ -285,7 +316,7 @@
 				href="#centros"
 				class="inline-flex items-center justify-center rounded-lg border-2 border-white bg-white px-8 py-4 text-lg font-semibold text-primary transition-all hover:bg-gray-100 hover:shadow-lg"
 			>
-				📋 Ver centros inscritos
+				Ver centros inscritos
 			</a>
 		</div>
 	</div>
@@ -293,7 +324,6 @@
 
 <!-- Sección 4 · ¿Cómo funciona Interescolar Cerebritos? -->
 <section class="relative overflow-hidden py-20 md:py-32">
-	
 	<div class="relative z-10 container mx-auto px-4">
 		<div class="mx-auto max-w-4xl text-center">
 			<h2 class="mb-12 text-center font-rubik text-3xl font-bold text-gray-900 md:text-4xl">
@@ -306,8 +336,9 @@
 				</p>
 				<p class="mt-4 text-lg leading-relaxed">
 					Cada centro deberá enviar un vídeo resolviendo el reto propuesto en cada fase. El número
-					de participantes por fase es limitado, y solo los centros mejor valorados pasarán a la
-					siguiente ronda, avanzando progresivamente hasta la fase final del concurso.
+					de participantes por fase es limitado, y solo los centros mejor que se clasifiquen con la
+					puntuación más alta pasarán a la siguiente ronda, avanzando progresivamente hasta la fase
+					final del concurso.
 				</p>
 			</div>
 		</div>
@@ -318,11 +349,14 @@
 <section class="relative overflow-hidden py-20 md:py-32">
 	<!-- Fondo con difuminado -->
 	<div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-secondary"></div>
-
 	<div class="relative z-10 container mx-auto px-4">
 		<h2 class="mb-16 text-center font-rubik text-3xl font-bold text-white md:text-4xl">
 			Categorías
 		</h2>
+		<p class="mx-auto mb-12 max-w-3xl text-lg text-white/90 md:text-xl text-center">
+			En esta primera edición de Interescolar Cerebritos, haremos retos en la que será indispensable
+			el uso de cubos de Rubik 3x3x3, separados en las siguientes categorías:
+		</p>
 
 		<div class="grid gap-6 md:grid-cols-2">
 			<!-- Categoría Grupal - Columna izquierda (VERDE) -->
@@ -348,7 +382,7 @@
 					/>
 
 					<FlipCard
-						title="Resolver 2 cubos en pareja"
+						title="Doble mano"
 						description="Resolver 2 cubos en pareja, uno con una mano y otro con la otra"
 						icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z' /></svg>"
 						colorClass="text-primary"
@@ -415,14 +449,18 @@
 </section>
 
 <!-- Sección 6 · Beneficios para los centros educativos -->
-<section class="relative overflow-hidden py-20 md:py-32">
-	<!-- Fondo sutil -->
-	<div class="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-white"></div>
-	
+<section class="relative overflow-hidden bg-gradient-to-br from-white via-gray-50 to-white py-20 md:py-32">
 	<!-- Formas geométricas flotantes con colores temáticos -->
-	<FloatingShapes shapes={11} opacity={0.50} mobileOpacity={0.7} colors={['primary']} useThemeColors={true} useGradient={false}/>
-	
-	<div class="relative z-10 container mx-auto px-4">
+	<FloatingShapes
+		shapes={11}
+		opacity={0.5}
+		mobileOpacity={0.7}
+		colors={['primary']}
+		useThemeColors={true}
+		useGradient={false}
+	/>
+
+	<div class="container mx-auto px-4">
 		<h2 class="mb-16 text-center font-rubik text-3xl font-bold text-gray-900 md:text-4xl">
 			Beneficios para los centros educativos
 		</h2>
@@ -538,14 +576,18 @@
 </section>
 
 <!-- Sección 7 · Inscripción -->
-<section id="inscripcion" class="relative overflow-hidden py-20 md:py-32">
-	<!-- Fondo -->
-	<div class="absolute inset-0 bg-primary"></div>
-	
+<section id="inscripcion" class="relative overflow-hidden bg-primary py-20 md:py-32">
 	<!-- Formas geométricas flotantes -->
-	<FloatingShapes shapes={11} opacity={0.85} mobileOpacity={0.85} colors={['white']} useThemeColors={true} useGradient={false} />
-	
-	<div class="relative z-10 container mx-auto px-4">
+	<FloatingShapes
+		shapes={11}
+		opacity={0.85}
+		mobileOpacity={0.85}
+		colors={['white']}
+		useThemeColors={true}
+		useGradient={false}
+	/>
+
+	<div class="container mx-auto px-4">
 		<div class="mx-auto max-w-2xl">
 			<div class="text-center text-white">
 				<h2 class="mb-8 font-rubik text-3xl font-bold text-white md:text-4xl">Inscripción</h2>
@@ -605,16 +647,88 @@
 
 				<div>
 					<label for="participants" class="mb-2 block text-sm font-medium text-white">
-						Nombre/s del participante/s
+						Datos de los participantes (máximo 4)
 					</label>
-					<input
-						type="text"
-						id="participants"
-						bind:value={formData.participants}
-						required
-						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-						placeholder=""
-					/>
+					<div class="space-y-4">
+						{#each formData.participants as participant, index}
+							<div class="rounded-lg border border-white/20 bg-white/5 p-4">
+								<div class="mb-3 flex items-center justify-between">
+									<h5 class="font-medium text-white">Participante {index + 1}</h5>
+									{#if formData.participants.length > 1}
+										<button
+											type="button"
+											onclick={() => removeParticipant(index)}
+											class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white font-medium text-sm rounded-lg transition-colors"
+										>
+											Eliminar
+										</button>
+									{/if}
+								</div>
+								<div class="grid gap-3 md:grid-cols-3">
+									<div>
+										<label for="name-{index}" class="mb-1 block text-xs font-medium text-white/80">
+											Nombre completo
+										</label>
+										<input
+											type="text"
+											id="name-{index}"
+											bind:value={formData.participants[index].name}
+											required
+											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm"
+											placeholder="Nombre del participante"
+										/>
+									</div>
+									<div>
+										<label for="age-{index}" class="mb-1 block text-xs font-medium text-white/80">
+											Edad
+										</label>
+										<input
+											type="number"
+											id="age-{index}"
+											bind:value={formData.participants[index].age}
+											required
+											min="6"
+											max="18"
+											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm"
+											placeholder="Edad"
+										/>
+									</div>
+									<div>
+										<label for="grade-{index}" class="mb-1 block text-xs font-medium text-white/80">
+											Curso
+										</label>
+										<select
+											id="grade-{index}"
+											bind:value={formData.participants[index].grade}
+											required
+											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm"
+										>
+											<option value="">Selecciona curso</option>
+											<option value="1º Primaria">1º Primaria</option>
+											<option value="2º Primaria">2º Primaria</option>
+											<option value="3º Primaria">3º Primaria</option>
+											<option value="4º Primaria">4º Primaria</option>
+											<option value="5º Primaria">5º Primaria</option>
+											<option value="6º Primaria">6º Primaria</option>
+											<option value="1º ESO">1º ESO</option>
+											<option value="2º ESO">2º ESO</option>
+											<option value="3º ESO">3º ESO</option>
+											<option value="4º ESO">4º ESO</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						{/each}
+						{#if formData.participants.length < 4}
+							<button
+								type="button"
+								onclick={addParticipant}
+								class="w-full rounded-lg border-2 border-dashed border-white/50 px-4 py-3 text-white hover:border-white hover:bg-white/10 transition-colors font-medium"
+							>
+								+ Añadir participante
+							</button>
+						{/if}
+					</div>
 				</div>
 
 				<div>
@@ -686,51 +800,3 @@
 		</div>
 	</div>
 {/if}
-
-<style>
-	/* Optimización de imágenes del carrusel */
-	img[data-src] {
-		filter: blur(5px);
-		transform: scale(1.05);
-		transition: all 0.3s ease-out;
-	}
-	
-	img[data-src].loaded {
-		filter: blur(0);
-		transform: scale(1);
-	}
-
-	.flip-card {
-		background-color: transparent;
-		width: 100%;
-		height: 120px;
-		perspective: 1000px;
-		cursor: pointer;
-	}
-
-	.flip-card-inner {
-		position: relative;
-		width: 100%;
-		height: 100%;
-		text-align: center;
-		transition: transform 0.6s;
-		transform-style: preserve-3d;
-	}
-
-	.flip-card.flipped .flip-card-inner {
-		transform: rotateY(180deg);
-	}
-
-	.flip-card-front,
-	.flip-card-back {
-		position: absolute;
-		width: 100%;
-		height: 100%;
-		-webkit-backface-visibility: hidden;
-		backface-visibility: hidden;
-	}
-
-	.flip-card-back {
-		transform: rotateY(180deg);
-	}
-</style>

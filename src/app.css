@@ -52,3 +52,8 @@
 .bg-blue {
     background: oklch(.95 .03 195.08);
 }
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}

@@ -30,7 +30,7 @@ Edita el archivo `.env` con tus datos:
 ```env
 RESEND_API_KEY=re_tu_api_key_aqui
 RESEND_FROM_EMAIL=noreply@cerebritos.org
-RESEND_TO_EMAIL=info@cerebritos.org
+RESEND_TO_EMAIL=es.cerebritos@gmail.com
 ```
 
 ### 5. Probar el formulario

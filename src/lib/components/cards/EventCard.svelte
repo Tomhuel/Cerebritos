@@ -11,7 +11,7 @@
 </script>
 
 <div
-	class="flex flex-col items-center justify-between gap-4 rounded-lg border bg-white p-6 hover:shadow-xl transition-all duration-150 ease-in-out"
+	class="flex flex-col items-center justify-between gap-4 rounded-lg border bg-white p-6 shadow-lg hover:shadow-xl transition-all duration-150 ease-in-out"
 >
 	<div class="flex flex-col justify-center items-center gap-2">
 		{@render children()}

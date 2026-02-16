@@ -1,6 +1,6 @@
 # FloatingShapes Component
 
-Componente reutilizable para añadir formas geométricas flotantes con animaciones sutiles a cualquier sección de tu web.
+Componente auto-contenido para añadir formas geométricas flotantes con animaciones sutiles a cualquier sección de tu web.
 
 ## Uso básico
 
@@ -9,15 +9,15 @@ Componente reutilizable para añadir formas geométricas flotantes con animacion
   import FloatingShapes from '$lib/components/ui/FloatingShapes.svelte';
 </script>
 
-<section class="relative overflow-hidden bg-gradient-to-r from-primary to-secondary">
-  <!-- Formas flotantes -->
-  <FloatingShapes />
-  
+<section class="relative overflow-hidden">
   <!-- Tu contenido aquí -->
   <div class="relative z-10">
     <h2>Título</h2>
     <p>Contenido...</p>
   </div>
+  
+  <!-- Formas flotantes - auto-contenido, no necesita wrapper -->
+  <FloatingShapes />
 </section>
 ```
 
@@ -32,68 +32,88 @@ Componente reutilizable para añadir formas geométricas flotantes con animacion
 | `useThemeColors` | boolean | true | Si usa colores del tema o blancos |
 | `useGradient` | boolean | true | Si usa degradado o color sólido |
 
-## Colores Disponibles
+## Características Auto-Contenidas
 
-- **primary**: Azul turquesa (#008d97)
-- **secondary**: Azul claro (#7dbae4) 
-- **tertiary**: Verde (#039060)
-- **accent**: Rojo (#ff6b6b)
-- **white**: Blanco (para fondos oscuros)
+### 🎯 Posicionamiento Automático
+- **Absoluto completo**: `top: 0, left: 0, right: 0, bottom: 0`
+- **Cobertura total**: `width: 100%, height: 100%`
+- **Sin wrapper**: No necesita div contenedor externo
+- **Z-index negativo**: `z-index: -1` para estar detrás de todo el contenido
+- **Sin interferencia**: No requiere z-index en el contenido
+
+### 📱 Responsive Integrado
+- **Opacidad diferenciada**: Desktop vs móvil automática
+- **Tamaño adaptable**: Reducción automática en pantallas pequeñas
+- **Media queries integradas**: Sin CSS externo necesario
+
+### 🎨 Colores Temáticos
+- **Variables CSS**: Usa `--color-primary-rgb`, etc.
+- **Gradientes opcionales**: Control con `useGradient`
+- **Colores sólidos**: Alternativa sin degradado
+
+## Requisitos del Contenedor Padre
+
+El único requisito es que el contenedor padre tenga:
+
+```css
+.position-relative {
+  position: relative;
+  overflow: hidden;
+}
+```
+
+En Tailwind:
+```html
+<section class="relative overflow-hidden">
+  <!-- Contenido - no necesita z-index especial -->
+  <div>
+    <h2>Título</h2>
+    <p>Contenido...</p>
+  </div>
+  
+  <!-- Formas flotantes - se posicionan detrás automáticamente -->
+  <FloatingShapes />
+</section>
+```
+
+**Ventaja del z-index negativo:**
+- No necesitas añadir `z-index` al contenido
+- Las formas siempre estarán detrás
+- El contenido mantiene su stacking natural
 
 ## Ejemplos de uso
 
-### 1. Formas con colores temáticos y degradado (recomendado)
+### 1. Uso simple (auto-contenido)
+```svelte
+<section class="relative overflow-hidden bg-gradient-to-r from-primary to-secondary">
+  <div class="p-8">
+    <h2 class="text-white">Título</h2>
+    <p class="text-white/80">Contenido...</p>
+  </div>
+  
+  <!-- Solo esto, sin z-index ni wrapper -->
+  <FloatingShapes />
+</section>
+```
+
+### 2. Configuración personalizada
 ```svelte
 <FloatingShapes 
   shapes={6} 
   opacity={0.12} 
-  colors={['primary', 'secondary', 'tertiary']} 
-  useThemeColors={true}
-  useGradient={true}
-/>
-```
-
-### 2. Formas con colores sólidos
-```svelte
-<FloatingShapes 
-  shapes={8} 
-  opacity={0.15} 
   colors={['primary', 'secondary']} 
   useThemeColors={true}
   useGradient={false}
 />
 ```
 
-### 3. Formas blancas con degradado para fondos oscuros
+### 3. Formas blancas para fondos oscuros
 ```svelte
 <FloatingShapes 
   shapes={8} 
   opacity={0.15} 
   colors={['white']} 
   useThemeColors={false}
-  useGradient={true}
-/>
-```
-
-### 4. Formas blancas sólidas
-```svelte
-<FloatingShapes 
-  shapes={6} 
-  opacity={0.2} 
-  colors={['white']} 
-  useThemeColors={false}
-  useGradient={false}
-/>
-```
-
-### 5. Mezcla de colores personalizada sin degradado
-```svelte
-<FloatingShapes 
-  shapes={10} 
-  opacity={0.08} 
-  colors={['primary', 'accent', 'white']} 
-  useThemeColors={true}
-  useGradient={false}
 />
 ```
 
@@ -134,9 +154,10 @@ Componente reutilizable para añadir formas geométricas flotantes con animacion
 
 ## Características
 
-- **Automático**: Genera posiciones y tamaños aleatorios
+- **Auto-contenido**: No necesita wrapper externo
+- **Posicionamiento automático**: Cubre todo el contenedor padre
 - **Colores temáticos**: Usa la paleta de colores de tu marca
-- **Responsive**: Opacidad diferente para móviles
+- **Responsive**: Opacidad y tamaño diferenciados para móviles
 - **Performante**: Usa CSS animations, no JavaScript
 - **Accesible**: `pointer-events: none` para no interferir
 - **Personalizable**: Diferentes opacidades, colores y cantidad de formas
@@ -146,26 +167,6 @@ Componente reutilizable para añadir formas geométricas flotantes con animacion
 El componente genera automáticamente:
 - **Círculos**: Con gradiente del color seleccionado
 - **Cuadrados**: Rotados 45° con gradiente del color seleccionado
-
-## Requisitos CSS
-
-El contenedor debe tener:
-```css
-position: relative;
-overflow: hidden;
-```
-
-Y el contenido debe estar en un elemento con:
-```css
-position: relative;
-z-index: 10;
-```
-
-## Integración con Tailwind
-
-Las clases recomendadas para el contenedor:
-- `relative overflow-hidden` - Para contener las formas
-- `bg-gradient-to-r from-primary to-secondary` - Fondo recomendado
 
 ## Efectos visuales
 
@@ -194,3 +195,13 @@ Asegúrate de tener estas variables en tu CSS:
   --color-accent-rgb: 255, 107, 107;
 }
 ```
+
+## Ventajas del diseño auto-contenido con z-index negativo
+
+1. **Menos código**: No necesitas wrappers ni z-index
+2. **Más limpio**: HTML más semántico y simple
+3. **Más mantenible**: Componente completamente autónomo
+4. **Más reusable**: Funciona en cualquier contenedor con `position: relative`
+5. **Más robusto**: Control total sobre posicionamiento
+6. **Sin interferencia**: Las formas nunca afectan al contenido
+7. **Stacking natural**: El contenido mantiene su orden visual normal

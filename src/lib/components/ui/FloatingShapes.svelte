@@ -61,7 +61,8 @@
 	}
 </script>
 
-<div class="floating-shapes" style="--opacity: {opacity}; --mobile-opacity: {mobileOpacity};">
+<!-- Componente auto-contenido que se posiciona automáticamente -->
+<div class="floating-shapes-container" style="--opacity: {opacity}; --mobile-opacity: {mobileOpacity};">
 	{#each generatedShapes as shape, index}
 		<div 
 			class="shape {shape.type}"
@@ -79,64 +80,103 @@
 </div>
 
 <style>
-	.floating-shapes {
+	/* Contenedor principal - se posiciona automáticamente */
+	.floating-shapes-container {
 		position: absolute;
 		top: 0;
 		left: 0;
+		right: 0;
+		bottom: 0;
 		width: 100%;
 		height: 100%;
-		overflow: hidden;
 		pointer-events: none;
-		z-index: 1;
+		z-index: 1; /* Delante del fondo pero detrás del contenido */
+		overflow: hidden;
 	}
 
+	/* Formas flotantes */
 	.shape {
 		position: absolute;
+		pointer-events: none;
 		opacity: var(--opacity);
-		animation: float 20s infinite ease-in-out;
+		transition: opacity 0.3s ease;
 	}
 
+	/* Responsive opacity */
+	@media (max-width: 768px) {
+		.shape {
+			opacity: var(--mobile-opacity);
+		}
+	}
+
+	/* Círculos */
 	.shape.circle {
 		border-radius: 50%;
-		animation: float-circle 25s infinite ease-in-out;
+		animation: float-circle 20s infinite ease-in-out;
 	}
 
+	/* Cuadrados */
 	.shape.square {
+		border-radius: 8px;
+		animation: float-square 25s infinite ease-in-out;
 		transform: rotate(45deg);
-		animation: float-square 20s infinite ease-in-out;
 	}
 
+	/* Animaciones */
 	@keyframes float-circle {
 		0%, 100% {
-			transform: translateY(0px) translateX(0px) scale(1);
+			transform: translateY(0px) scale(1);
 		}
-		33% {
-			transform: translateY(-40px) translateX(30px) scale(1.1);
+		25% {
+			transform: translateY(-20px) scale(1.05);
 		}
-		66% {
-			transform: translateY(30px) translateX(-20px) scale(0.9);
+		50% {
+			transform: translateY(10px) scale(0.95);
+		}
+		75% {
+			transform: translateY(-15px) scale(1.02);
 		}
 	}
 
 	@keyframes float-square {
 		0%, 100% {
-			transform: translateY(0px) translateX(0px) rotate(45deg) scale(1);
+			transform: translateY(0px) rotate(45deg) scale(1);
 		}
 		25% {
-			transform: translateY(-35px) translateX(25px) rotate(135deg) scale(1.05);
+			transform: translateY(-25px) rotate(50deg) scale(1.1);
 		}
 		50% {
-			transform: translateY(25px) translateX(-35px) rotate(225deg) scale(0.95);
+			transform: translateY(15px) rotate(40deg) scale(0.9);
 		}
 		75% {
-			transform: translateY(-25px) translateX(-15px) rotate(315deg) scale(1.02);
+			transform: translateY(-20px) rotate(48deg) scale(1.05);
 		}
 	}
 
-	/* Responsive */
+	/* Responsive adjustments for mobile */
 	@media (max-width: 768px) {
+		.floating-shapes-container {
+			/* Asegurar que cubra todo el contenedor en móvil */
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+		}
+
 		.shape {
-			opacity: var(--mobile-opacity);
+			/* Reducir tamaño en móvil */
+			width: 80% !important;
+			height: 80% !important;
+		}
+	}
+
+	/* Extra small screens */
+	@media (max-width: 480px) {
+		.shape {
+			/* Aún más pequeño en pantallas muy pequeñas */
+			width: 60% !important;
+			height: 60% !important;
 		}
 	}
 </style>

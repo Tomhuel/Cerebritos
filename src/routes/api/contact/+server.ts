@@ -50,7 +50,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		// Enviar correo
 		const { data: emailData, error: emailError } = await resend.emails.send({
 			from: RESEND_FROM_EMAIL || 'noreply@cerebritos.org',
-			to: RESEND_TO_EMAIL || 'info@cerebritos.org',
+			to: RESEND_TO_EMAIL || 'es.cerebritos@gmail.com',
 			subject: `Nuevo contacto de Cerebritos: ${subjectLabels[data.subject as keyof typeof subjectLabels]}`,
 			html: htmlContent,
 			replyTo: data.email
@@ -318,7 +318,7 @@ async function sendConfirmationEmail(data: ContactFormData) {
         </p>
         <p style="margin-top: 30px; font-size: 14px; color: #717171;">
             El equipo de Cerebritos<br>
-            📧 info@cerebritos.org<br>
+            📧 es.cerebritos@gmail.com<br>
             <strong>Desarrollo de inteligencias múltiples</strong>
         </p>
     </div>
