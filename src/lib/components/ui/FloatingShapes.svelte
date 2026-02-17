@@ -165,9 +165,16 @@
 		}
 
 		.shape {
-			/* Reducir tamaño en móvil */
-			width: 80% !important;
-			height: 80% !important;
+			/* Reducir tamaño proporcionalmente en móvil */
+			transform: scale(0.6);
+		}
+
+		.shape.circle {
+			transform: scale(0.6);
+		}
+
+		.shape.square {
+			transform: scale(0.6) rotate(45deg);
 		}
 	}
 
@@ -175,8 +182,15 @@
 	@media (max-width: 480px) {
 		.shape {
 			/* Aún más pequeño en pantallas muy pequeñas */
-			width: 60% !important;
-			height: 60% !important;
+			transform: scale(0.4);
+		}
+
+		.shape.circle {
+			transform: scale(0.4);
+		}
+
+		.shape.square {
+			transform: scale(0.4) rotate(45deg);
 		}
 	}
 </style>
