@@ -466,7 +466,7 @@
 				<!-- Ventaja 2 -->
 				<AdvantageCard
 					title="Velocidad Sub-20"
-					description="Alcanza tiempos profesionales con entrenamiento personalizado y técnicas de lookahead"
+					description="Alcanza los tiempos que sueñas con entrenamientos personalizados y orientados a tus objetivos."
 				>
 					{#snippet icon()}
 						<svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
