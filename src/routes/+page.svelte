@@ -45,14 +45,14 @@
 			medium: '/images/photos/optimized/taller_rubik_768w.jpg',
 			thumb: '/images/photos/optimized/taller_rubik_thumb.jpg',
 			alt: 'Taller de cerebritos en librería Agapea',
-			position: 'center 40%'
+			position: 'center 60%'
 		},
 		{
 			large: '/images/photos/optimized/garden_1920w.jpg',
 			medium: '/images/photos/optimized/garden_768w.jpg',
 			thumb: '/images/photos/optimized/garden_thumb.jpg',
 			alt: 'Actividad de Cerebrtios en un jardín',
-			position: 'center 30%'
+			position: 'center 60%'
 		},
 		{
 			large: '/images/photos/optimized/taller_descampado_1920w.jpg',
@@ -448,8 +448,8 @@
 			<div class="mb-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 				<!-- Ventaja 1 -->
 				<AdvantageCard
-					title="Métodos CFOP Avanzados"
-					description="Domina las técnicas profesionales: Cross, F2L, OLL y PLL con algoritmos optimizados"
+					title="Métodos Avanzados"
+					description="Domina las técnicas profesionales como CFOP, Yau, OP y más."
 				>
 					{#snippet icon()}
 						<svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -483,7 +483,7 @@
 				<!-- Ventaja 3 -->
 				<AdvantageCard
 					title="Entrenamiento Mental"
-					description="Desarrolla la memoria muscular, concentración y estrategia de competición"
+					description="Desarrolla mentalidad, concentración y estrategia de competición."
 				>
 					{#snippet icon()}
 						<svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">

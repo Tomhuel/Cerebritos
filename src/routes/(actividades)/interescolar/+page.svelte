@@ -59,12 +59,6 @@
 			alt: 'Interescolar Cerebritos 2'
 		},
 		{
-			large: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (93)_1920w.jpg',
-			medium: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (93)_768w.jpg',
-			thumb: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (93)_thumb.jpg',
-			alt: 'Interescolar Cerebritos 3'
-		},
-		{
 			large: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (48)_1920w.jpg',
 			medium: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (48)_768w.jpg',
 			thumb: '/images/photos/optimized/CEREBRITOS LAGO MARTIANEZ (48)_thumb.jpg',
