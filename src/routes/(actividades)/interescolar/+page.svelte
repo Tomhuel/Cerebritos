@@ -234,7 +234,7 @@
 					data-src={image.large}
 					data-src-medium={image.medium}
 					alt={image.alt}
-					class="loaded:blur-0 h-full w-full object-cover blur-sm transition-all duration-300"
+					class="h-full w-full object-cover transition-all duration-300"
 					loading="lazy"
 				/>
 				<!-- Overlay oscuro para mejor legibilidad -->

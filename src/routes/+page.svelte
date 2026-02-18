@@ -37,26 +37,30 @@
 			large: '/images/photos/optimized/cerebritos_1920w.jpg',
 			medium: '/images/photos/optimized/cerebritos_768w.jpg',
 			thumb: '/images/photos/optimized/cerebritos_thumb.jpg',
-			alt: 'Monitor enseñando a resolver cubo de rubik 3x3'
+			alt: 'Monitor enseñando a resolver cubo de rubik 3x3',
+			position: 'center 20%'
 		},
 		{
 			large: '/images/photos/optimized/taller_rubik_1920w.jpg',
 			medium: '/images/photos/optimized/taller_rubik_768w.jpg',
 			thumb: '/images/photos/optimized/taller_rubik_thumb.jpg',
-			alt: 'Taller de cerebritos en librería Agapea'
+			alt: 'Taller de cerebritos en librería Agapea',
+			position: 'center 40%'
 		},
 		{
 			large: '/images/photos/optimized/garden_1920w.jpg',
 			medium: '/images/photos/optimized/garden_768w.jpg',
 			thumb: '/images/photos/optimized/garden_thumb.jpg',
-			alt: 'Actividad de Cerebrtios en un jardín'
+			alt: 'Actividad de Cerebrtios en un jardín',
+			position: 'center 30%'
 		},
 		{
 			large: '/images/photos/optimized/taller_descampado_1920w.jpg',
 			medium: '/images/photos/optimized/taller_descampado_768w.jpg',
 			thumb: '/images/photos/optimized/taller_descampado_thumb.jpg',
-			alt: 'Taller de cerebritos en descampados'
-		},
+			alt: 'Taller de cerebritos en descampados',
+			position: 'center 30%'
+		}
 	];
 
 	// Lazy loading para imágenes del carrusel
@@ -182,7 +186,7 @@
 </svelte:head>
 
 <!-- Sección 1 · Carrusel de imágenes como fondo -->
-<section class="relative flex min-h-screen items-center justify-center overflow-hidden">
+<section class="relative flex min-h-screen/2 py-32 items-center justify-center overflow-hidden">
 	<!-- Carrusel de fondo -->
 	<div class="absolute inset-0">
 		{#each carouselImages as image, index}
@@ -196,7 +200,8 @@
 					data-src={image.large}
 					data-src-medium={image.medium}
 					alt={image.alt}
-					class="h-full w-full object-cover transition-all duration-300 blur-sm loaded:blur-0"
+					class="h-full w-full object-cover transition-all duration-300 loaded:blur-0"
+					style="object-position: {image.position};"
 					loading="lazy"
 				/>
 				<!-- Overlay oscuro para mejor legibilidad -->
