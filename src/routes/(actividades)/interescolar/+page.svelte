@@ -302,8 +302,7 @@
 				Descubre los centros educativos que ya forman parte de Interescolar Cerebritos y están
 				demostrando su talento en cada reto.
 				-->
-				Hay centros educativos que ya forman parte de la Interescolar Cerebritos y están
-				demostrando su talento en cada reto. Entre ellos se encuentran: Colegio Internacional Casa Azul, Colegio Luther King Arafo, Salesianos La Orotava y más.
+				Cada vez más centros educativos se están sumando a la Interescolar Cerebritos y demostrando su talento en cada reto. La participación sigue creciendo y ya contamos con el interés de distintos colegios de la isla.
 			</p>
 			<!--
 			<a
