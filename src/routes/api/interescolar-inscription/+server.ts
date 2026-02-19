@@ -13,6 +13,7 @@ interface InterescolarFormData {
 	municipality: string;
 	island: string;
 	email: string;
+	groupName: string;
 	participants: Participant[];
 	category: string;
 	dataProtectionConsent: boolean;
@@ -24,7 +25,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		const data: InterescolarFormData = await request.json();
 
 		// Validación básica
-		if (!data.schoolName || !data.municipality || !data.island || !data.category || !data.email) {
+		if (!data.schoolName || !data.municipality || !data.island || !data.category || !data.email || !data.groupName) {
 			return error(400, 'Faltan campos requeridos.');
 		}
 

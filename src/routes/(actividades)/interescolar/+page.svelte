@@ -11,7 +11,6 @@
 
 	// Estado del modal de confirmación
 	let confirmationModalOpen = $state(false);
-	let audiovisualConsent = $state(true);
 
 	// Estado del formulario
 	let formData = $state({
@@ -19,6 +18,7 @@
 		municipality: '',
 		island: '',
 		email: '',
+		groupName: '',
 		participants: [] as Array<{
 			name: string;
 			age: string;
@@ -26,7 +26,7 @@
 		}>, // Array para múltiples participantes con datos completos
 		category: '',
 		dataProtectionConsent: false,
-		audiovisualConsent: false
+		audiovisualConsent: true
 	});
 
 	// Estado para las tarjetas flip
@@ -173,6 +173,7 @@
 					municipality: '',
 					island: '',
 					email: '',
+					groupName: '',
 					participants: [],
 					category: '',
 					dataProtectionConsent: false,
@@ -359,7 +360,7 @@
 			el uso de cubos de Rubik 3x3x3, separados en las siguientes categorías:
 		</p>
 
-		<div class="grid gap-6 md:grid-cols-2">
+		<div class="grid gap-32 md:grid-cols-2">
 			<!-- Categoría Grupal - Columna izquierda (VERDE) -->
 			<div class="flex flex-col justify-between text-center">
 				<div>
@@ -651,6 +652,20 @@
 				</div>
 
 				<div>
+					<label for="groupname" class="mb-2 block text-sm font-medium text-white">
+						Nombre del grupo <span class="text-red-500">*</span>
+					</label>
+					<input
+						type="text"
+						id="groupname"
+						bind:value={formData.groupName}
+						required
+						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+						placeholder="Nombre del grupo"
+					/>
+				</div>
+
+				<div>
 					<label for="email" class="mb-2 block text-sm font-medium text-white">
 						Correo electrónico <span class="text-red-500">*</span>
 					</label>
@@ -836,7 +851,7 @@
 				<input
 					type="checkbox"
 					id="audiovisualConsent"
-					bind:checked={audiovisualConsent}
+					bind:checked={formData.audiovisualConsent}
 					class="mt-1 h-4 w-4 rounded border-gray-300 bg-white text-primary focus:ring-primary"
 				/>
 				<label for="audiovisualConsent" class="ml-3 text-sm text-gray-700">

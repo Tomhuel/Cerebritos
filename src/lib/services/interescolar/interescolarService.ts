@@ -6,6 +6,7 @@ import { field, anchorField, htmlBuild } from "../email/htmlBuilder";
 type interescolarDataType = {
     schoolName: string,
     email: string,
+    groupName: string,
     municipality: string,
     island: string,
     category: string,
@@ -46,6 +47,8 @@ export async function sendInterescolarConfirmationEmail(interescolarData: intere
 function createContactEmailHTML(data: interescolarDataType, subject: string): string {
     const content = `${field('Centro educativo', data.schoolName)}
 
+    ${field('Nombre del grupo', data.groupName)}
+
     ${field('Municipio', data.municipality)}
 
     ${field('Isla', data.island)}
@@ -61,6 +64,34 @@ function createContactEmailHTML(data: interescolarDataType, subject: string): st
     ${anchorField('Correo Electrónico', data.email, `mailto:${data.email}`)}
 `;
 
+    const confirmSubject = encodeURIComponent(`Confirmación de inscripción - Interescolar Cerebritos`);
+    const confirmBody = encodeURIComponent(`Buenas ${data.schoolName} - ${data.groupName},
+
+Nos ponemos en contacto con ustedes para darles la bienvenida y confirmar que su inscripción en Interescolar Cerebritos ha sido realizada correctamente.
+
+A lo largo de los próximos días nos pondremos en contacto para facilitarles toda la información necesaria.
+
+Cualquier consulta pueden responder directamente a este correo sin problema.
+
+Un cordial saludo.
+`);
+
+    const denySubject = encodeURIComponent(`Estado de inscripción - Interescolar Cerebritos`);
+    const denyBody = encodeURIComponent(`Buenas ${data.schoolName} - ${data.groupName},
+
+Nos ponemos en contacto con ustedes para informarles de que su inscripción en Interescolar Cerebritos no ha podido ser aceptada en esta edición.
+
+Motivo:
+
+Agredescemos su interés y esperamos poder contar con su participación en futuras convocatorias.
+
+Para cualquier consulta pueden responder directamente a este correo.
+
+Un cordial saludo.
+`);
+
+
+
     const actions = [
         {
             label: `Contactar con ${data.schoolName}`,
@@ -68,13 +99,11 @@ function createContactEmailHTML(data: interescolarDataType, subject: string): st
         },
         {
             label: `Contactar con ${data.schoolName} para confirmar inscripción`,
-            href: `mailto:${data.email}?subject=Inscripción%20confirmada%20-%20Interescolar%20Cerebritos&body=Buenas%20${encodeURIComponent(data.schoolName)}
-%2C%0A%0ANos%20ponemos%20en%20contacto%20con%20ustedes%20para%20darles%20la%20bienvenida%20y%20confirmar%20que%20su%20inscripci%C3%B3n%20en%20Interescolar%20Cerebritos%20ha%20sido%20realizada%20correctamente.%0A%0AA%20lo%20largo%20de%20los%20pr%C3%B3ximos%20d%C3%ADas%20nos%20pondremos%20en%20contacto%20para%20facilitarles%20toda%20la%20informaci%C3%B3n%20necesaria.%0A%0ACualquier%20consulta%20pueden%20responder%20directamente%20a%20este%20correo%20sin%20problema.%0A%0AUn%20cordial%20saludo.`
+            href: `mailto:${data.email}?subject=${confirmSubject}&body=${confirmBody}`
         },
         {
             label: `Contactar con ${data.schoolName} para denegar inscripción`,
-            href: `mailto:${data.email}?subject=Estado%20de%20inscripci%C3%B3n%20-%20Interescolar%20Cerebritos&body=Buenas%20${encodeURIComponent(data.schoolName)}
-%2C%0A%0ANos%20ponemos%20en%20contacto%20con%20ustedes%20para%20informarles%20de%20que%20su%20inscripci%C3%B3n%20en%20Interescolar%20Cerebritos%20no%20ha%20podido%20ser%20aceptada%20en%20esta%20edici%C3%B3n.%0A%0AMotivo%3A%0A%0AAgradecemos%20su%20inter%C3%A9s%20y%20esperamos%20poder%20contar%20con%20su%20participaci%C3%B3n%20en%20futuras%20convocatorias.%0A%0APara%20cualquier%20consulta%20pueden%20responder%20directamente%20a%20este%20correo.%0A%0AUn%20cordial%20saludo.`
+            href: `mailto:${data.email}?subject=${denySubject}&body=${denyBody}`
         },
     ];
 
