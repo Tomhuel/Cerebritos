@@ -186,7 +186,7 @@
 </svelte:head>
 
 <!-- Sección 1 · Carrusel de imágenes como fondo -->
-<section class="relative flex min-h-screen/2 py-32 items-center justify-center overflow-hidden">
+<section class="relative flex min-h-[80vh] py-32 items-center justify-center overflow-hidden">
 	<!-- Carrusel de fondo -->
 	<div class="absolute inset-0">
 		{#each carouselImages as image, index}
