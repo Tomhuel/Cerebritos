@@ -298,15 +298,21 @@
 				Centros educativos participantes
 			</h2>
 			<p class="mx-auto mb-12 max-w-3xl text-lg text-white/90 md:text-xl">
+				<!--
 				Descubre los centros educativos que ya forman parte de Interescolar Cerebritos y están
 				demostrando su talento en cada reto.
+				-->
+				Hay centros educativos que ya forman parte de la Interescolar Cerebritos y están
+				demostrando su talento en cada reto. Entre ellos se encuentran: Colegio Internacional Casa Azul, Colegio Luther King Arafo, Salesianos La Orotava y más.
 			</p>
+			<!--
 			<a
 				href="#centros"
 				class="inline-flex items-center justify-center rounded-lg border-2 border-white bg-white px-8 py-4 text-lg font-semibold text-primary transition-all hover:bg-gray-100 hover:shadow-lg"
 			>
 				Ver centros inscritos
 			</a>
+			-->
 		</div>
 	</div>
 </section>
@@ -325,7 +331,7 @@
 				</p>
 				<p class="mt-4 text-lg leading-relaxed">
 					Cada centro deberá enviar un vídeo resolviendo el reto propuesto en cada fase. El número
-					de participantes por fase es limitado, y solo los centros mejor que se clasifiquen con la
+					de participantes por fase es limitado, y solo los centros que se clasifiquen con la
 					puntuación más alta pasarán a la siguiente ronda, avanzando progresivamente hasta la fase
 					final del concurso.
 				</p>
@@ -371,7 +377,7 @@
 					<FlipCard
 						title="Resolver 12 cubos"
 						description="Resolver 12 cubos en el menor tiempo posible en un equipo de 4 personas"
-						icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z' /></svg>"
+						icon="<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-users-icon lucide-users h-8 w-8 mx-auto'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><path d='M16 3.128a4 4 0 0 1 0 7.744'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><circle cx='9' cy='7' r='4'/></svg>"
 						colorClass="text-primary"
 						flipped={flippedCards['grupal-1']}
 						onclick={() => toggleCard('grupal-1')}
@@ -625,7 +631,9 @@
 				</div>
 
 				<div>
-					<label for="island" class="mb-2 block text-sm font-medium text-white"> Isla <span class="text-red-500">*</span> </label>
+					<label for="island" class="mb-2 block text-sm font-medium text-white">
+						Isla <span class="text-red-500">*</span>
+					</label>
 					<select
 						id="island"
 						bind:value={formData.island}
@@ -768,7 +776,8 @@
 						class="mt-1 h-4 w-4 min-w-4 rounded border-gray-300 bg-white text-primary focus:ring-primary"
 					/>
 					<label for="dataProtectionConsent" class="ml-3 text-sm text-white">
-						Acepto la política de protección de datos y autorizo el tratamiento de la información proporcionada según la normativa vigente. <span class="text-red-500">*</span>
+						Acepto la política de protección de datos y autorizo el tratamiento de la información
+						proporcionada según la normativa vigente. <span class="text-red-500">*</span>
 					</label>
 				</div>
 
@@ -795,13 +804,35 @@
 	>
 		<div class="mx-4 max-w-md rounded-lg bg-white p-6 shadow-xl">
 			<div class="mb-4">
-				<div class="mb-4 text-center text-4xl">📋</div>
-				<h3 id="confirmation-title" class="text-xl font-semibold text-gray-900">Confirmar inscripción</h3>
+				<div class="mb-4 text-center text-4xl flex justify-center items-center">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="lucide lucide-clipboard-list-icon lucide-clipboard-list text-primary w-16 h-16"
+						><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path
+							d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+						/><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path
+							d="M8 16h.01"
+						/></svg
+					>
+				</div>
+				<h3 id="confirmation-title" class="text-xl font-semibold text-gray-900">
+					Confirmar inscripción
+				</h3>
 			</div>
 			<p class="mb-6 text-gray-600">
-				A continuación, enviarás una solicitud de inscripción a Cerebritos Interescolar. ¿Nos das consentimiento para públicar y/o utilizar el material audiovisual que nos envíen para la competición?
+				A continuación, enviarás una solicitud de inscripción a Cerebritos Interescolar. ¿Nos das
+				consentimiento para públicar y/o utilizar el material audiovisual que nos envíen para la
+				competición?
 			</p>
-			
+
 			<div class="mb-6 flex items-start">
 				<input
 					type="checkbox"
@@ -813,10 +844,10 @@
 					Sí, autorizo el uso de material audiovisual
 				</label>
 			</div>
-			
+
 			<div class="flex gap-3">
 				<button
-					onclick={() => confirmationModalOpen = false}
+					onclick={() => (confirmationModalOpen = false)}
 					class="flex-1 rounded-lg border border-gray-300 px-4 py-2 text-gray-700 transition-colors hover:bg-gray-50"
 				>
 					Cancelar

@@ -465,7 +465,7 @@
 
 				<!-- Ventaja 2 -->
 				<AdvantageCard
-					title="Velocidad Sub-20"
+					title="Velocidad Sub-10"
 					description="Alcanza los tiempos que sueñas con entrenamientos personalizados y orientados a tus objetivos."
 				>
 					{#snippet icon()}
