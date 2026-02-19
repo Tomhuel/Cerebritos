@@ -9,18 +9,24 @@
 	let modalTitle = $state('');
 	let modalMessage = $state('');
 
+	// Estado del modal de confirmación
+	let confirmationModalOpen = $state(false);
+	let audiovisualConsent = $state(true);
+
 	// Estado del formulario
 	let formData = $state({
 		schoolName: '',
 		municipality: '',
 		island: '',
+		email: '',
 		participants: [] as Array<{
 			name: string;
 			age: string;
 			grade: string;
 		}>, // Array para múltiples participantes con datos completos
 		category: '',
-		consent: false
+		dataProtectionConsent: false,
+		audiovisualConsent: false
 	});
 
 	// Estado para las tarjetas flip
@@ -35,12 +41,6 @@
 
 	function removeParticipant(index: number) {
 		formData.participants = formData.participants.filter((_, i) => i !== index);
-	}
-
-	function updateParticipantField(index: number, field: 'name' | 'age' | 'grade', value: string) {
-		formData.participants = formData.participants.map((p, i) =>
-			i === index ? { ...p, [field]: value } : p
-		);
 	}
 
 	// Estado del carrusel - automático
@@ -144,19 +144,13 @@
 		flippedCards[cardId] = !flippedCards[cardId];
 	}
 
-	async function handleSubmit(event: Event) {
+	function handleSubmit(event: Event) {
 		event.preventDefault();
+		confirmationModalOpen = true;
+	}
 
-		if (!event.target) return;
-
-		const form = event.target as HTMLFormElement;
-		const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-
-		if (!submitButton) return;
-
-		const originalText = submitButton.textContent;
-		submitButton.textContent = 'Enviando...';
-		submitButton.disabled = true;
+	async function confirmSubmission() {
+		confirmationModalOpen = false;
 
 		try {
 			const response = await fetch('/api/interescolar-inscription', {
@@ -178,14 +172,17 @@
 					schoolName: '',
 					municipality: '',
 					island: '',
-					participants: [], // Resetear a array vacío de objetos
+					email: '',
+					participants: [],
 					category: '',
-					consent: false
+					dataProtectionConsent: false,
+					audiovisualConsent: false
 				};
 			} else {
+				const errorData = await response.json();
 				modalType = 'error';
 				modalTitle = 'Error al enviar la inscripción';
-				modalMessage = 'Por favor, inténtalo de nuevo más tarde.';
+				modalMessage = errorData.message || 'Por favor, inténtalo de nuevo más tarde.';
 				modalIsOpen = true;
 			}
 		} catch (error) {
@@ -194,9 +191,6 @@
 			modalTitle = 'Error de conexión';
 			modalMessage = 'No se pudo enviar la inscripción. Revisa tu conexión e inténtalo de nuevo.';
 			modalIsOpen = true;
-		} finally {
-			submitButton.textContent = originalText;
-			submitButton.disabled = false;
 		}
 	}
 
@@ -604,7 +598,7 @@
 			<form class="space-y-6" onsubmit={handleSubmit}>
 				<div>
 					<label for="schoolName" class="mb-2 block text-sm font-medium text-white">
-						Nombre del centro educativo
+						Nombre del centro educativo <span class="text-red-500">*</span>
 					</label>
 					<input
 						type="text"
@@ -618,7 +612,7 @@
 
 				<div>
 					<label for="municipality" class="mb-2 block text-sm font-medium text-white">
-						Municipio
+						Municipio <span class="text-red-500">*</span>
 					</label>
 					<input
 						type="text"
@@ -631,7 +625,7 @@
 				</div>
 
 				<div>
-					<label for="island" class="mb-2 block text-sm font-medium text-white"> Isla </label>
+					<label for="island" class="mb-2 block text-sm font-medium text-white"> Isla <span class="text-red-500">*</span> </label>
 					<select
 						id="island"
 						bind:value={formData.island}
@@ -650,8 +644,22 @@
 				</div>
 
 				<div>
+					<label for="email" class="mb-2 block text-sm font-medium text-white">
+						Correo electrónico <span class="text-red-500">*</span>
+					</label>
+					<input
+						type="email"
+						id="email"
+						bind:value={formData.email}
+						required
+						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+						placeholder="correo@centro.edu"
+					/>
+				</div>
+
+				<div>
 					<label for="participants" class="mb-2 block text-sm font-medium text-white">
-						Datos de los participantes (máximo 4)
+						Datos de los participantes (máximo 4) <span class="text-red-500">*</span>
 					</label>
 					<div class="space-y-4">
 						{#each formData.participants as participant, index}
@@ -671,7 +679,7 @@
 								<div class="grid gap-3 md:grid-cols-3">
 									<div>
 										<label for="name-{index}" class="mb-1 block text-xs font-medium text-white/80">
-											Nombre completo
+											Nombre completo <span class="text-red-500">*</span>
 										</label>
 										<input
 											type="text"
@@ -684,7 +692,7 @@
 									</div>
 									<div>
 										<label for="age-{index}" class="mb-1 block text-xs font-medium text-white/80">
-											Edad
+											Edad <span class="text-red-500">*</span>
 										</label>
 										<input
 											type="number"
@@ -699,7 +707,7 @@
 									</div>
 									<div>
 										<label for="grade-{index}" class="mb-1 block text-xs font-medium text-white/80">
-											Curso
+											Curso <span class="text-red-500">*</span>
 										</label>
 										<select
 											id="grade-{index}"
@@ -737,7 +745,7 @@
 
 				<div>
 					<label for="category" class="mb-2 block text-sm font-medium text-white">
-						Categoría en la que participa
+						Categoría en la que participa <span class="text-red-500">*</span>
 					</label>
 					<select
 						id="category"
@@ -748,20 +756,19 @@
 						<option value="">Selecciona una categoría</option>
 						<option value="grupal">Grupal</option>
 						<option value="individual">Individual</option>
-						<option value="ambas">Ambas</option>
 					</select>
 				</div>
 
 				<div class="flex items-start">
 					<input
 						type="checkbox"
-						id="consent"
-						bind:checked={formData.consent}
+						id="dataProtectionConsent"
+						bind:checked={formData.dataProtectionConsent}
 						required
-						class="mt-1 h-4 w-4 rounded border-gray-300 bg-white text-primary focus:ring-primary"
+						class="mt-1 h-4 w-4 min-w-4 rounded border-gray-300 bg-white text-primary focus:ring-primary"
 					/>
-					<label for="consent" class="ml-3 text-sm text-white">
-						Autorizo la publicación de imágenes y vídeos enviados por el centro educativo.
+					<label for="dataProtectionConsent" class="ml-3 text-sm text-white">
+						Acepto la política de protección de datos y autorizo el tratamiento de la información proporcionada según la normativa vigente. <span class="text-red-500">*</span>
 					</label>
 				</div>
 
@@ -776,23 +783,74 @@
 	</div>
 </section>
 
+<!-- Modal de confirmación -->
+{#if confirmationModalOpen}
+	<div
+		class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+		onkeydown={(e) => e.key === 'Escape' && (confirmationModalOpen = false)}
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="confirmation-title"
+		tabindex="-1"
+	>
+		<div class="mx-4 max-w-md rounded-lg bg-white p-6 shadow-xl">
+			<div class="mb-4">
+				<div class="mb-4 text-center text-4xl">📋</div>
+				<h3 id="confirmation-title" class="text-xl font-semibold text-gray-900">Confirmar inscripción</h3>
+			</div>
+			<p class="mb-6 text-gray-600">
+				A continuación, enviarás una solicitud de inscripción a Cerebritos Interescolar. ¿Nos das consentimiento para públicar y/o utilizar el material audiovisual que nos envíen para la competición?
+			</p>
+			
+			<div class="mb-6 flex items-start">
+				<input
+					type="checkbox"
+					id="audiovisualConsent"
+					bind:checked={audiovisualConsent}
+					class="mt-1 h-4 w-4 rounded border-gray-300 bg-white text-primary focus:ring-primary"
+				/>
+				<label for="audiovisualConsent" class="ml-3 text-sm text-gray-700">
+					Sí, autorizo el uso de material audiovisual
+				</label>
+			</div>
+			
+			<div class="flex gap-3">
+				<button
+					onclick={() => confirmationModalOpen = false}
+					class="flex-1 rounded-lg border border-gray-300 px-4 py-2 text-gray-700 transition-colors hover:bg-gray-50"
+				>
+					Cancelar
+				</button>
+				<button
+					onclick={confirmSubmission}
+					class="flex-1 rounded-lg bg-primary px-4 py-2 text-white transition-colors hover:bg-primary/90"
+				>
+					Enviar
+				</button>
+			</div>
+		</div>
+	</div>
+{/if}
+
 <!-- Modal -->
 {#if modalIsOpen}
 	<div
 		class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
 		onclick={handleModalClose}
+		onkeydown={(e) => e.key === 'Escape' && handleModalClose()}
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="modal-title"
+		tabindex="-1"
 	>
-		<div
-			class="mx-4 max-w-md rounded-lg bg-white p-6 shadow-xl"
-			onclick={(e) => e.stopPropagation()}
-		>
+		<div class="mx-4 max-w-md rounded-lg bg-white p-6 shadow-xl">
 			<div class="mb-4">
 				{#if modalType === 'success'}
 					<div class="mb-4 text-center text-4xl">✅</div>
 				{:else}
 					<div class="mb-4 text-center text-4xl">❌</div>
 				{/if}
-				<h3 class="text-xl font-semibold text-gray-900">{modalTitle}</h3>
+				<h3 id="modal-title" class="text-xl font-semibold text-gray-900">{modalTitle}</h3>
 			</div>
 			<p class="mb-6 text-gray-600">{modalMessage}</p>
 			<button
