@@ -6,7 +6,7 @@ export const pages = {
 	privacidad: "/politica-privacidad",
 	normativaCampeonato: "/interescolar/normativa",
 	ligaCerebritos: "/liga-cerebritos",
-	proAcademy: "https://www.canva.com/design/DAGsmfseSn0/kQ2nbIiOicgHF1kyF2hrlA/view?utm_content=DAGsmfseSn0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h4ea85e201f",
+	proAcademy: "https://www.canva.com/design/DAG_wZf1pIs/htjl2lR7hgAhuAF_fOFicQ/view?utm_content=DAG_wZf1pIs&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h7ccbfd03b2",
 	eventos: "/eventos",
 	ranking: "/ranking",
 	interescolar: "/interescolar",

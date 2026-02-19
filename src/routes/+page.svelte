@@ -439,8 +439,7 @@
 					Masteriza el arte del Speedcubing
 				</h3>
 				<p class="mx-auto mt-6 max-w-3xl text-lg text-white/90 md:text-xl">
-					Transforma tu pasión por los cubos en una habilidad profesional. Únete al programa de
-					entrenamiento más avanzado de Canarias.
+					Transforma tu pasión por los cubos en una habilidad profesional. Accede al entrenamiento más avanzado para llevas tus habilidades al siguiente nivel.
 				</p>
 			</div>
 
