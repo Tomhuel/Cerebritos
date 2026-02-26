@@ -1,25 +1,14 @@
 import { MAIL_CONFIG } from "$lib/config/mails";
+import { INTERESCOLAR_CATEGORIES, INTERESCOLAR_CATEGORIES_VALUES } from "$lib/constants/interescolar/categories";
+import { CANARY_ISLANDS } from "$lib/constants/interescolar/islands";
+import { INTERESCOLAR_SCHOOLTYPE, INTERESCOLAR_SCHOOLTYPE_VALUES } from "$lib/constants/interescolar/schoolTypes";
+import { INTERESCOLAR_SUBCATEGORIES } from "$lib/constants/interescolar/subcategories";
 import { capitalizeFirstLetter } from "$lib/utils/stringUtils";
+import type { InterescolarFormData } from "../../../routes/api/interescolar-inscription/+server";
 import { sendEmail } from "../email/emailService";
 import { field, anchorField, htmlBuild } from "../email/htmlBuilder";
 
-type interescolarDataType = {
-    schoolName: string,
-    email: string,
-    groupName: string,
-    municipality: string,
-    island: string,
-    category: string,
-    dataProtectionConsent: boolean,
-    audiovisualConsent: boolean
-    participants: {
-        name: string,
-        age: number,
-        grade: string,
-    }[]
-}
-
-export async function sendInterescolarEmail(interescolarData: interescolarDataType): Promise<{ success: boolean; id?: string; error?: string }> {
+export async function sendInterescolarEmail(interescolarData: InterescolarFormData): Promise<{ success: boolean; id?: string; error?: string }> {
     const subject = `Nueva solicitud de Inscripción de Interescolar: ${interescolarData.schoolName}`;
 
     const htmlContent = createContactEmailHTML(interescolarData, subject);
@@ -32,7 +21,7 @@ export async function sendInterescolarEmail(interescolarData: interescolarDataTy
     });
 }
 
-export async function sendInterescolarConfirmationEmail(interescolarData: interescolarDataType) {
+export async function sendInterescolarConfirmationEmail(interescolarData: InterescolarFormData) {
     const subject = `Confirmación solicitud de Inscripción de Interescolar`;
 
     const htmlContent = createInterescolarConfirmationEmailHTML(interescolarData, subject);
@@ -44,30 +33,38 @@ export async function sendInterescolarConfirmationEmail(interescolarData: intere
     });
 }
 
-function createContactEmailHTML(data: interescolarDataType, subject: string): string {
+function createContactEmailHTML(data: InterescolarFormData, subject: string): string {
     const content = `${field('Centro educativo', data.schoolName)}
 
-    ${field('Nombre del grupo', data.groupName)}
+    ${data.category === 'team' ? field('Nombre del equipo', data.groupName) : ''}
+    
+    ${field('Tipo de centro', INTERESCOLAR_SCHOOLTYPE[data.schoolType])}
 
     ${field('Municipio', data.municipality)}
 
-    ${field('Isla', data.island)}
+    ${field('Isla', CANARY_ISLANDS[data.island])}
 
-    ${field('Categoría', capitalizeFirstLetter(data.category))}
+    ${field('Nombre del responsable', data.responsibleName)}
+
+    ${field('Cargo del responsable', data.responsiblePosition)}
+
+    ${field('Categoría', INTERESCOLAR_CATEGORIES[data.category])}
+
+    ${data.category === INTERESCOLAR_CATEGORIES_VALUES.individual && data.subcategory ? field('Subcategoría', INTERESCOLAR_SUBCATEGORIES[data.subcategory]) : ''}
+
+    ${field('Correo electrónico', data.email)}
 
     ${field('Consentimiento de protección de datos', data.dataProtectionConsent ? 'Sí' : 'No')}
 
-    ${field('Consentimiento de imágenes', data.audiovisualConsent ? 'Sí' : 'No')}
-
-    ${field('Participantes', data.participants.map(p => `${p.name} - ${p.age} años - ${p.grade}`).join(', '))}
+    ${data.category === INTERESCOLAR_CATEGORIES_VALUES.team ? field('Participantes', data.participants.map(p => `${p.name} - ${p.age} años - ${p.grade}`).join('.<br>')) : field('Participante', `${data.participants[0].name} - ${data.participants[0].age} años - ${data.participants[0].grade}`)}
 
     ${anchorField('Correo Electrónico', data.email, `mailto:${data.email}`)}
 `;
 
     const confirmSubject = encodeURIComponent(`Confirmación de inscripción - Interescolar Cerebritos`);
-    const confirmBody = encodeURIComponent(`Buenas ${data.schoolName} - ${data.groupName},
+    const confirmBody = encodeURIComponent(`Buenas ${data.schoolName} - ${data.category === INTERESCOLAR_CATEGORIES_VALUES.team ? data.groupName : data.participants[0].name},
 
-Nos ponemos en contacto con ustedes para darles la bienvenida y confirmar que su inscripción en Interescolar Cerebritos ha sido realizada correctamente.
+Nos ponemos en contacto con ustedes para darles la bienvenida y confirmar que su inscripción en Interescolar Cerebritos del ${data.category === INTERESCOLAR_CATEGORIES_VALUES.team ? `equipo ${data.groupName}` : `participante ${data.participants[0].name}`} ha sido realizada correctamente.
 
 A lo largo de los próximos días nos pondremos en contacto para facilitarles toda la información necesaria.
 
@@ -77,9 +74,9 @@ Un cordial saludo.
 `);
 
     const denySubject = encodeURIComponent(`Estado de inscripción - Interescolar Cerebritos`);
-    const denyBody = encodeURIComponent(`Buenas ${data.schoolName} - ${data.groupName},
+    const denyBody = encodeURIComponent(`Buenas ${data.schoolName} - ${data.category === INTERESCOLAR_CATEGORIES_VALUES.team ? data.groupName : data.participants[0].name},
 
-Nos ponemos en contacto con ustedes para informarles de que su inscripción en Interescolar Cerebritos no ha podido ser aceptada en esta edición.
+Nos ponemos en contacto con ustedes para informarles de que su inscripción en Interescolar Cerebritos del ${data.category === INTERESCOLAR_CATEGORIES_VALUES.team ? `equipo ${data.groupName}` : `participante ${data.participants[0].name}`} no ha podido ser aceptada en esta edición.
 
 Motivo:
 
@@ -89,8 +86,6 @@ Para cualquier consulta pueden responder directamente a este correo.
 
 Un cordial saludo.
 `);
-
-
 
     const actions = [
         {
@@ -110,8 +105,8 @@ Un cordial saludo.
     return htmlBuild(subject, content, 'Interescolar', actions);
 }
 
-function createInterescolarConfirmationEmailHTML(data: interescolarDataType, subject: string) {
-    const content = `<p>Gracias por tu interés en participar en nuestras actividades interescolares. Hemos recibido tu solicitud y actualmente la estamos revisando.</p>
+function createInterescolarConfirmationEmailHTML(data: InterescolarFormData, subject: string) {
+    const content = `<p>Gracias por tu interés en participar en nuestras actividades interescolares. Hemos recibido tu solicitud del ${data.category === INTERESCOLAR_CATEGORIES_VALUES.team ? `equipo ${data.groupName}` : `participante ${data.participants[0].name}`} y actualmente la estamos revisando.</p>
 
 <p>En breve nos pondremos en contacto contigo para confirmar los detalles de la inscripción y los siguientes pasos.</p>
 

@@ -1,73 +1,119 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { sendInterescolarEmail, sendInterescolarConfirmationEmail } from '$lib/services/interescolar/interescolarService';
+import { CANARY_ISLANDS_LIST } from '$lib/constants/interescolar/islands';
+import { INTERESCOLAR_CATEGORIES_LIST, INTERESCOLAR_CATEGORIES_VALUES } from '$lib/constants/interescolar/categories';
+import { INTERESCOLAR_SCHOOLTYPE_LIST, INTERESCOLAR_SCHOOLTYPE_VALUES } from '$lib/constants/interescolar/schoolTypes';
+import { INTERESCOLAR_SUBCATEGORIES_LIST, INTERESCOLAR_SUBCATEGORIES_VALUES } from '$lib/constants/interescolar/subcategories';
 
-interface Participant {
+export interface InterescolarParticipant {
 	name: string;
 	grade: string;
 	age: number;
 }
 
-interface InterescolarFormData {
+export interface InterescolarFormData {
 	schoolName: string;
+	schoolType: keyof typeof INTERESCOLAR_SCHOOLTYPE_VALUES;
 	municipality: string;
 	island: string;
 	email: string;
+	responsibleName: string;
+	responsiblePosition: string;
 	groupName: string;
-	participants: Participant[];
-	category: string;
+	category: keyof typeof INTERESCOLAR_CATEGORIES_VALUES;
+	subcategory?: keyof typeof INTERESCOLAR_SUBCATEGORIES_VALUES; // para individual: 3x3, pyraminx, ambas
+	participants: InterescolarParticipant[];
 	dataProtectionConsent: boolean;
-	audiovisualConsent: boolean;
 }
+
 
 export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const data: InterescolarFormData = await request.json();
 
-		// Validación básica
-		if (!data.schoolName || !data.municipality || !data.island || !data.category || !data.email || !data.groupName) {
-			return error(400, 'Faltan campos requeridos.');
+		let errors = [] as string[];
+
+		// Colegio
+		if (!data.schoolName) {
+			errors.push('El nombre del centro es requerido.');
 		}
 
-		// Validación de email
+		if (!data.schoolType || !INTERESCOLAR_SCHOOLTYPE_LIST.some(st => st.value === data.schoolType)) {
+			errors.push('El tipo de centro es requerido.');
+		}
+
+		if (!data.municipality) {
+			errors.push('El municipio es requerido.');
+		}
+
+		if (!data.island || !CANARY_ISLANDS_LIST.some(island => island.value === data.island)) {
+			errors.push('La isla es requerida.');
+		}
+
 		const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-		if (!emailRegex.test(data.email)) {
-			return error(400, 'Email inválido.');
+		if (!data.email || !emailRegex.test(data.email)) {
+			errors.push('El correo electrónico es requerido.');
 		}
 
-		// Validación de participantes
-		if (!data.participants || data.participants.length === 0) {
-			return error(400, 'Debe haber al menos un participante.');
+		if (!data.responsibleName) {
+			errors.push('El nombre del responsable es requerido.');
 		}
 
-		// Validación de protección de datos
+		if (!data.responsiblePosition) {
+			errors.push('El cargo del responsable es requerido.');
+		}
+
 		if (!data.dataProtectionConsent) {
-			return error(400, 'Debe aceptar la política de protección de datos.');
+			errors.push('Debe aceptar la política de protección de datos.');
 		}
 
-		// Validar cada participante
+		if (!INTERESCOLAR_CATEGORIES_LIST.some(cat => cat.value === data.category)) {
+			errors.push('Categoría inválida');
+		}
+
+		if (data.category === INTERESCOLAR_CATEGORIES_VALUES.team) {
+			if (data.participants.length < 4) {
+				errors.push('Debe haber al menos 4 participantes.');
+			}
+		}
+
+		if (data.category === INTERESCOLAR_CATEGORIES_VALUES.individual) {
+			if (data.participants.length != 1) {
+				errors.push('Para participar en categoría individual, solo se permite un único participante.');
+			}
+			if (!data.subcategory) {
+				errors.push('Se debe seleccionar una subcategoría para la categoría individual.');
+			}
+			// Validar que la subcategoría sea válida
+			if (!INTERESCOLAR_SUBCATEGORIES_LIST.some(sub => sub.value === data.subcategory)) {
+				errors.push('La subcategoría seleccionada no es válida.');
+			}
+		}
+
+
 		for (const participant of data.participants) {
 			if (!participant.name || !participant.grade || !participant.age) {
-				return error(400, 'Todos los campos de los participantes son requeridos.');
+				errors.push('Todos los campos de los participantes son requeridos.');
+			}
+			
+			if (data.schoolType === INTERESCOLAR_SCHOOLTYPE_VALUES.school) {
+				if (participant.age < 5 || participant.age > 13) {
+					errors.push('La edad de los participantes debe estar entre 5 y 13 años.');
+				}
+			}
+			if (data.schoolType === INTERESCOLAR_SCHOOLTYPE_VALUES.highschool) {
+				if (participant.age < 11 || participant.age > 18) {
+					errors.push('La edad de los participantes debe estar entre 11 y 18 años.');
+				}
 			}
 
-			// Validar edad (ejemplo: entre 6 y 18 años)
-			if (participant.age < 6 || participant.age > 18) {
-				return error(400, 'La edad de los participantes debe estar entre 6 y 18 años.');
-			}
 		}
 
-		// Validar categoría
-		if (!['individual', 'grupal'].includes(data.category)) {
-			return error(400, 'Categoría inválida');
-		}
+		const errorMessage = "A continuación tienes los siguientes errores:\n" + errors.join("\n");
 
-		if (data.category === 'grupal' && data.participants.length < 4) {
-			return error(400, 'Para participar en categoría grupal, se requieren 4 participantes.');
-		}
-
-		if (data.category === 'individual' && data.participants.length > 1) {
-			return error(400, 'Para participar en categoría individual, solo se permite un único participante.');
+		if (errors.length > 0) {
+			return error(400, errorMessage);
 		}
 
 		// Enviar correo de inscripción

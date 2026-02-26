@@ -8,8 +8,8 @@
 	// Secciones del documento
 	const sections: Array<{ id: string; title: string }> = [
 		{ id: 'estructura-general', title: '1. Estructura General del Concurso' },
-		{ id: 'formato-grupo', title: '2. Formato de Grupo' },
-		{ id: 'retos-grupo', title: '3. Retos del Formato de Grupo' },
+		{ id: 'formato-equipos', title: '2. Formato de Equipos' },
+		{ id: 'retos-equipos', title: '3. Retos del Formato de Equipos' },
 		{ id: 'formato-individual', title: '4. Formato Individual' },
 		{ id: 'primera-ronda', title: '5. Primera Ronda – Media de 5 Resoluciones' },
 		{ id: 'segunda-ronda', title: '6. Segunda Ronda – Final: Media de 5 en Directo' },
@@ -23,8 +23,8 @@
 			{ id: 'rondas', title: '1.2. Rondas del Concurso' },
 			{ id: 'participacion', title: '1.3. Participación de los Centros Educativos' }
 		],
-		'formato-grupo': [{ id: 'composicion', title: '2.1. Composición de los Equipos' }],
-		'retos-grupo': [
+		'formato-equipos': [{ id: 'composicion', title: '2.1. Composición de los Equipos' }],
+		'retos-equipos': [
 			{ id: 'doce-cubos', title: '3.1. Primera Ronda – "12 Cubos"' },
 			{ id: 'doble-mano', title: '3.2. Segunda Ronda – "Doble Mano"' },
 			{ id: 'team-blind', title: '3.3. Semifinal – "Dúos a ciegas"' },
@@ -102,7 +102,7 @@
 	<title>Normativa de Interescolar Cerebritos - Cerebritos</title>
 	<meta
 		name="description"
-		content="Reglamento oficial del Concurso de Cubos - Formato Grupo e Individual de Cerebritos"
+		content="Reglamento oficial del Concurso de Cubos - Formato de Equipos e Individual de Cerebritos"
 	/>
 </svelte:head>
 
@@ -115,7 +115,7 @@
 					Normativa de Interescolar Cerebritos
 				</h1>
 				<p class="text-primary-100 text-lg md:text-xl">
-					Reglamento Oficial de la Interescolar Cerebritos – Formato Grupo e Individual
+					Reglamento Oficial de la Interescolar Cerebritos – Formato de Equipos e Individual
 				</p>
 			</div>
 		</div>
@@ -199,7 +199,7 @@
 						</h3>
 						<p class="text-gray-600">El concurso estará dividido en dos categorías:</p>
 						<ul class="list-disc pl-6 text-gray-600">
-							<li>Formato de Grupo</li>
+							<li>Formato de Equipos</li>
 							<li>Formato Individual</li>
 						</ul>
 
@@ -208,7 +208,7 @@
 						</h3>
 						<p class="text-gray-600">
 							Cada categoría contará con retos específicos, para un total de cuatro rondas en el
-							Formato de Grupo y dos rondas en el Formato Individual.
+							Formato de Equipos y dos rondas en el Formato Individual.
 						</p>
 
 						<h3 id="participacion" class="mt-6 scroll-mt-8 text-xl font-semibold text-gray-800">
@@ -219,12 +219,12 @@
 							sin restricciones.
 						</p>
 
-						<!-- 2. Formato de Grupo -->
+						<!-- 2. Formato de Equipos -->
 						<h2
-							id="formato-grupo"
+							id="formato-equipos"
 							class="mt-8 scroll-mt-8 font-rubik text-2xl font-bold text-gray-900"
 						>
-							2. Formato de Grupo
+							2. Formato de Equipos
 						</h2>
 
 						<h3 id="composicion" class="mt-6 scroll-mt-8 text-xl font-semibold text-gray-800">
@@ -241,15 +241,15 @@
 							<li>Se pueden hacer intentos ilimitados y enviar la mejor prueba.</li>
 						</ul>
 
-						<!-- 3. Retos del Formato de Grupo -->
+						<!-- 3. Retos del Formato de Equipos -->
 						<h2
-							id="retos-grupo"
+							id="retos-equipos"
 							class="mt-8 scroll-mt-8 font-rubik text-2xl font-bold text-gray-900"
 						>
-							3. Retos del Formato de Grupo
+							3. Retos del Formato de Equipos
 						</h2>
 
-						<!-- Reglas Generales para todos los retos de grupo -->
+						<!-- Reglas Generales para todos los retos de equipos -->
 						<h3 class="mt-6 text-xl font-semibold text-gray-800">
 							Reglas Generales Aplicables a Todos los Retos
 						</h3>

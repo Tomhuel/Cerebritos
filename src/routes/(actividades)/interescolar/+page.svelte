@@ -2,45 +2,96 @@
 	import FlipCard from '$lib/components/ui/cards/FlipCard.svelte';
 	import FloatingShapes from '$lib/components/ui/FloatingShapes.svelte';
 	import { pages } from '$lib/config/pages';
+	import { INTERESCOLAR_CATEGORIES_LIST, INTERESCOLAR_CATEGORIES_VALUES } from '$lib/constants/interescolar/categories';
+	import { CANARY_ISLANDS_LIST } from '$lib/constants/interescolar/islands';
+	import {
+		INTERESCOLAR_SCHOOLTYPE,
+		INTERESCOLAR_SCHOOLTYPE_LIST,
+		INTERESCOLAR_SCHOOLTYPE_VALUES
+	} from '$lib/constants/interescolar/schoolTypes';
+	import { INTERESCOLAR_SUBCATEGORIES_LIST, INTERESCOLAR_SUBCATEGORIES_VALUES } from '$lib/constants/interescolar/subcategories';
 
 	// Estado del modal
 	let modalIsOpen = $state(false);
-	let modalType = $state<'success' | 'error'>('success');
+	let modalType = $state<'success' | 'error' | 'confirmation'>('success');
 	let modalTitle = $state('');
 	let modalMessage = $state('');
-
-	// Estado del modal de confirmación
-	let confirmationModalOpen = $state(false);
+	let pendingSubmission = $state(false);
 
 	// Estado del formulario
 	let formData = $state({
 		schoolName: '',
+		schoolType: '', // colegio o instituto
 		municipality: '',
 		island: '',
 		email: '',
+		responsibleName: '',
+		responsiblePosition: '',
 		groupName: '',
+		category: '',
+		subcategory: '', // para individual: 3x3, pyraminx, ambas
 		participants: [] as Array<{
 			name: string;
 			age: string;
 			grade: string;
-		}>, // Array para múltiples participantes con datos completos
-		category: '',
-		dataProtectionConsent: false,
-		audiovisualConsent: true
+		}>,
+		dataProtectionConsent: false
 	});
 
 	// Estado para las tarjetas flip
 	let flippedCards = $state<{ [key: string]: boolean }>({});
 
 	// Funciones para manejar participantes
-	function addParticipant() {
-		if (formData.participants.length < 4) {
-			formData.participants = [...formData.participants, { name: '', age: '', grade: '' }];
+	function updateParticipantsByCategory(category: string) {
+		if (category === INTERESCOLAR_CATEGORIES_VALUES.team) {
+			// Para equipos: 4 participantes
+			const currentCount = formData.participants.length;
+			if (currentCount < 4) {
+				// Añadir participantes hasta llegar a 4
+				const newParticipants = Array(4 - currentCount)
+					.fill(null)
+					.map(() => ({
+						name: '',
+						age: '',
+						grade: ''
+					}));
+				formData.participants = [...formData.participants, ...newParticipants];
+			} else if (currentCount > 4) {
+				// Reducir a 4 si hay más
+				formData.participants = formData.participants.slice(0, 4);
+			}
+		} else if (category === INTERESCOLAR_CATEGORIES_VALUES.individual) {
+			// Para individual: 1 participante sin subcategoría
+			formData.participants = [{ name: '', age: '', grade: '' }];
+		} else {
+			// Sin categoría seleccionada: array vacío
+			formData.participants = [];
 		}
 	}
 
-	function removeParticipant(index: number) {
-		formData.participants = formData.participants.filter((_, i) => i !== index);
+	function getGradeOptions(schoolType: string) {
+		if (schoolType === INTERESCOLAR_SCHOOLTYPE_VALUES.school) {
+			return [
+				'1º Primaria',
+				'2º Primaria',
+				'3º Primaria',
+				'4º Primaria',
+				'5º Primaria',
+				'6º Primaria'
+			];
+		} else if (schoolType === INTERESCOLAR_SCHOOLTYPE_VALUES.highschool) {
+			return ['1º ESO', '2º ESO', '3º ESO', '4º ESO'];
+		}
+		return [];
+	}
+
+	function getAgeRange(schoolType: string) {
+		if (schoolType === INTERESCOLAR_SCHOOLTYPE_VALUES.school) {
+			return { min: 5, max: 13 };
+		} else if (schoolType === INTERESCOLAR_SCHOOLTYPE_VALUES.highschool) {
+			return { min: 11, max: 18 };
+		}
+		return { min: 5, max: 18 };
 	}
 
 	// Estado del carrusel - automático
@@ -74,12 +125,12 @@
 
 	$effect(() => {
 		const updateHeights = () => {
-			const grupalGrid = document.querySelector('#grupal-grid') as HTMLElement;
+			const teamGrid = document.querySelector('#team-grid') as HTMLElement;
 			const individualGrid = document.querySelector('#individual-grid') as HTMLElement;
 
-			if (grupalGrid && individualGrid) {
-				const grupalHeight = grupalGrid.offsetHeight + 'px';
-				individualGrid.style.height = grupalHeight;
+			if (teamGrid && individualGrid) {
+				const teamHeight = teamGrid.offsetHeight + 'px';
+				individualGrid.style.height = teamHeight;
 			}
 		};
 
@@ -146,12 +197,22 @@
 
 	function handleSubmit(event: Event) {
 		event.preventDefault();
-		confirmationModalOpen = true;
+
+		// Verificar si el correo es del dominio oficial
+		if (!formData.email.endsWith('@gobiernodecanarias.org')) {
+			// Mostrar modal de confirmación
+			modalType = 'confirmation';
+			modalTitle = '¿Confirmar correo electrónico?';
+			modalMessage = `El correo "${formData.email}" no pertenece al dominio oficial @gobiernodecanarias.org. ¿Deseas confirmar este correo de todas formas?`;
+			pendingSubmission = true;
+			modalIsOpen = true;
+		} else {
+			// Enviar directamente si es dominio oficial
+			confirmSubmission();
+		}
 	}
 
 	async function confirmSubmission() {
-		confirmationModalOpen = false;
-
 		try {
 			const response = await fetch('/api/interescolar-inscription', {
 				method: 'POST',
@@ -170,14 +231,17 @@
 				// Resetear formulario
 				formData = {
 					schoolName: '',
+					schoolType: '',
 					municipality: '',
 					island: '',
 					email: '',
+					responsibleName: '',
+					responsiblePosition: '',
 					groupName: '',
-					participants: [],
 					category: '',
-					dataProtectionConsent: false,
-					audiovisualConsent: false
+					subcategory: '',
+					participants: [],
+					dataProtectionConsent: false
 				};
 			} else {
 				const errorData = await response.json();
@@ -197,6 +261,17 @@
 
 	function handleModalClose() {
 		modalIsOpen = false;
+		pendingSubmission = false;
+	}
+
+	function handleModalConfirm() {
+		if (modalType === 'confirmation' && pendingSubmission) {
+			modalIsOpen = false;
+			pendingSubmission = false;
+			confirmSubmission();
+		} else {
+			handleModalClose();
+		}
 	}
 </script>
 
@@ -303,7 +378,9 @@
 				Descubre los centros educativos que ya forman parte de Interescolar Cerebritos y están
 				demostrando su talento en cada reto.
 				-->
-				Cada vez más centros educativos se están sumando a la Interescolar Cerebritos y demostrando su talento en cada reto. La participación sigue creciendo y ya contamos con el interés de distintos colegios de la isla.
+				Cada vez más centros educativos se están sumando a la Interescolar Cerebritos y demostrando su
+				talento en cada reto. La participación sigue creciendo y ya contamos con el interés de distintos
+				colegios de la isla.
 			</p>
 			<!--
 			<a
@@ -361,11 +438,11 @@
 		</p>
 
 		<div class="grid gap-32 md:grid-cols-2">
-			<!-- Categoría Grupal - Columna izquierda (VERDE) -->
+			<!-- Categoría Por Equipos - Columna izquierda (VERDE) -->
 			<div class="flex flex-col justify-between text-center">
 				<div>
 					<h3 class="mb-6 font-rubik text-2xl font-bold text-white md:text-3xl">
-						Categoría Grupal
+						Categoría Por Equipos
 					</h3>
 					<p class="mb-8 text-lg text-white/90">
 						Pensada para fomentar el trabajo en equipo, la cooperación y la resolución conjunta de
@@ -373,14 +450,14 @@
 					</p>
 				</div>
 
-				<div class="grid grid-cols-2 gap-4" id="grupal-grid">
+				<div class="grid grid-cols-2 gap-4" id="team-grid">
 					<FlipCard
 						title="Resolver 12 cubos"
 						description="Resolver 12 cubos en el menor tiempo posible en un equipo de 4 personas"
 						icon="<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-users-icon lucide-users h-8 w-8 mx-auto'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><path d='M16 3.128a4 4 0 0 1 0 7.744'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><circle cx='9' cy='7' r='4'/></svg>"
 						colorClass="text-primary"
-						flipped={flippedCards['grupal-1']}
-						onclick={() => toggleCard('grupal-1')}
+						flipped={flippedCards['team-1']}
+						onclick={() => toggleCard('team-1')}
 					/>
 
 					<FlipCard
@@ -388,8 +465,8 @@
 						description="Resolver 2 cubos en pareja, uno con una mano y otro con la otra"
 						icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z' /></svg>"
 						colorClass="text-primary"
-						flipped={flippedCards['grupal-2']}
-						onclick={() => toggleCard('grupal-2')}
+						flipped={flippedCards['team-2']}
+						onclick={() => toggleCard('team-2')}
 					/>
 
 					<FlipCard
@@ -397,8 +474,8 @@
 						description="Se formarán 2 parejas, donde 1 de la pareja se tapará los ojos y moverá el cubo, y el otro le dará indicaciones de los movimientos a realizar."
 						icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M13 10V3L4 14h7v7l9-11h-7z' /></svg>"
 						colorClass="text-primary"
-						flipped={flippedCards['grupal-3']}
-						onclick={() => toggleCard('grupal-3')}
+						flipped={flippedCards['team-3']}
+						onclick={() => toggleCard('team-3')}
 					/>
 
 					<FlipCard
@@ -406,8 +483,8 @@
 						description="El equipo resolverá 4 cubos 3x3 a modo de relevos (1 por participante)."
 						icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' /></svg>"
 						colorClass="text-primary"
-						flipped={flippedCards['grupal-4']}
-						onclick={() => toggleCard('grupal-4')}
+						flipped={flippedCards['team-4']}
+						onclick={() => toggleCard('team-4')}
 					/>
 				</div>
 			</div>
@@ -599,9 +676,14 @@
 					Completa el siguiente formulario para inscribir a tu centro educativo en Interescolar
 					Cerebritos y comenzar la aventura.
 				</p>
+				<p class="mb-12 text-lg text-white/90">
+					Cada envío del formulario corresponde a un único participante o equipo. Para inscribir más
+					de uno, complete y envíe el formulario nuevamente por cada caso.
+				</p>
 			</div>
 
 			<form class="space-y-6" onsubmit={handleSubmit}>
+				<!-- Row 1: Nombre del centro educativo -->
 				<div>
 					<label for="schoolName" class="mb-2 block text-sm font-medium text-white">
 						Nombre del centro educativo <span class="text-red-500">*</span>
@@ -612,62 +694,67 @@
 						bind:value={formData.schoolName}
 						required
 						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-						placeholder=""
+						placeholder="Nombre del centro educativo"
 					/>
 				</div>
 
+				<!-- Row 2: Tipo de centro educativo -->
 				<div>
-					<label for="municipality" class="mb-2 block text-sm font-medium text-white">
-						Municipio <span class="text-red-500">*</span>
-					</label>
-					<input
-						type="text"
-						id="municipality"
-						bind:value={formData.municipality}
-						required
-						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-						placeholder=""
-					/>
-				</div>
-
-				<div>
-					<label for="island" class="mb-2 block text-sm font-medium text-white">
-						Isla <span class="text-red-500">*</span>
+					<label for="schoolType" class="mb-2 block text-sm font-medium text-white">
+						Tipo de centro educativo <span class="text-red-500">*</span>
 					</label>
 					<select
-						id="island"
-						bind:value={formData.island}
+						id="schoolType"
+						bind:value={formData.schoolType}
 						required
 						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
 					>
-						<option value="">Selecciona una isla</option>
-						<option value="Tenerife">Tenerife</option>
-						<option value="Gran Canaria">Gran Canaria</option>
-						<option value="La Palma">La Palma</option>
-						<option value="La Gomera">La Gomera</option>
-						<option value="El Hierro">El Hierro</option>
-						<option value="Lanzarote">Lanzarote</option>
-						<option value="Fuerteventura">Fuerteventura</option>
+						<option value="" disabled>Selecciona tipo de centro</option>
+						{#each INTERESCOLAR_SCHOOLTYPE_LIST as schoolType}
+							<option value={schoolType.value}>{schoolType.label}</option>
+						{/each}
 					</select>
 				</div>
 
-				<div>
-					<label for="groupname" class="mb-2 block text-sm font-medium text-white">
-						Nombre del grupo <span class="text-red-500">*</span>
-					</label>
-					<input
-						type="text"
-						id="groupname"
-						bind:value={formData.groupName}
-						required
-						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-						placeholder="Nombre del grupo"
-					/>
+				<!-- Row 3: Municipio, Isla -->
+				<div class="grid gap-4 md:grid-cols-2">
+					<div>
+						<label for="municipality" class="mb-2 block text-sm font-medium text-white">
+							Municipio <span class="text-red-500">*</span>
+						</label>
+						<input
+							type="text"
+							id="municipality"
+							bind:value={formData.municipality}
+							required
+							class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+							placeholder="La Orotava"
+						/>
+					</div>
+					<div>
+						<label for="island" class="mb-2 block text-sm font-medium text-white">
+							Isla <span class="text-red-500">*</span>
+						</label>
+						<select
+							id="island"
+							bind:value={formData.island}
+							required
+							class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+						>
+							<option value="" disabled>Selecciona una isla</option>
+							{#each CANARY_ISLANDS_LIST as island}
+								<option value={island.value}>{island.label}</option>
+							{/each}
+						</select>
+					</div>
 				</div>
 
+				<!-- Row 4: Correo electrónico -->
 				<div>
 					<label for="email" class="mb-2 block text-sm font-medium text-white">
-						Correo electrónico <span class="text-red-500">*</span>
+						Correo electrónico institucional (@gobiernodecanarias.org) <span class="text-red-500"
+							>*</span
+						>
 					</label>
 					<input
 						type="email"
@@ -675,111 +762,174 @@
 						bind:value={formData.email}
 						required
 						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-						placeholder="correo@centro.edu"
+						placeholder="usuario@gobiernodecanarias.org"
 					/>
 				</div>
 
-				<div>
-					<label for="participants" class="mb-2 block text-sm font-medium text-white">
-						Datos de los participantes (máximo 4) <span class="text-red-500">*</span>
-					</label>
-					<div class="space-y-4">
-						{#each formData.participants as participant, index}
-							<div class="rounded-lg border border-white/20 bg-white/5 p-4">
-								<div class="mb-3 flex items-center justify-between">
-									<h5 class="font-medium text-white">Participante {index + 1}</h5>
-									{#if formData.participants.length > 1}
-										<button
-											type="button"
-											onclick={() => removeParticipant(index)}
-											class="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700"
-										>
-											Eliminar
-										</button>
-									{/if}
-								</div>
-								<div class="grid gap-3 md:grid-cols-3">
-									<div>
-										<label for="name-{index}" class="mb-1 block text-xs font-medium text-white/80">
-											Nombre completo <span class="text-red-500">*</span>
-										</label>
-										<input
-											type="text"
-											id="name-{index}"
-											bind:value={formData.participants[index].name}
-											required
-											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-											placeholder="Nombre del participante"
-										/>
-									</div>
-									<div>
-										<label for="age-{index}" class="mb-1 block text-xs font-medium text-white/80">
-											Edad <span class="text-red-500">*</span>
-										</label>
-										<input
-											type="number"
-											id="age-{index}"
-											bind:value={formData.participants[index].age}
-											required
-											min="6"
-											max="18"
-											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-											placeholder="Edad"
-										/>
-									</div>
-									<div>
-										<label for="grade-{index}" class="mb-1 block text-xs font-medium text-white/80">
-											Curso <span class="text-red-500">*</span>
-										</label>
-										<select
-											id="grade-{index}"
-											bind:value={formData.participants[index].grade}
-											required
-											class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
-										>
-											<option value="">Selecciona curso</option>
-											<option value="1º Primaria">1º Primaria</option>
-											<option value="2º Primaria">2º Primaria</option>
-											<option value="3º Primaria">3º Primaria</option>
-											<option value="4º Primaria">4º Primaria</option>
-											<option value="5º Primaria">5º Primaria</option>
-											<option value="6º Primaria">6º Primaria</option>
-											<option value="1º ESO">1º ESO</option>
-											<option value="2º ESO">2º ESO</option>
-											<option value="3º ESO">3º ESO</option>
-											<option value="4º ESO">4º ESO</option>
-										</select>
-									</div>
-								</div>
-							</div>
-						{/each}
-						{#if formData.participants.length < 4}
-							<button
-								type="button"
-								onclick={addParticipant}
-								class="w-full rounded-lg border-2 border-dashed border-white/50 px-4 py-3 font-medium text-white transition-colors hover:border-white hover:bg-white/10"
-							>
-								+ Añadir participante
-							</button>
-						{/if}
+				<!-- Row 5: Nombre de responsable, Cargo del responsable -->
+				<div class="grid gap-4 md:grid-cols-2">
+					<div>
+						<label for="responsibleName" class="mb-2 block text-sm font-medium text-white">
+							Nombre del responsable <span class="text-red-500">*</span>
+						</label>
+						<input
+							type="text"
+							id="responsibleName"
+							bind:value={formData.responsibleName}
+							required
+							class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+							placeholder="Nombre completo"
+						/>
+					</div>
+					<div>
+						<label for="responsiblePosition" class="mb-2 block text-sm font-medium text-white">
+							Cargo del responsable <span class="text-red-500">*</span>
+						</label>
+						<input
+							type="text"
+							id="responsiblePosition"
+							bind:value={formData.responsiblePosition}
+							required
+							class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+							placeholder="Ej: Director, Profesor, etc."
+						/>
 					</div>
 				</div>
 
+				<!-- Row 6: Categoría -->
 				<div>
 					<label for="category" class="mb-2 block text-sm font-medium text-white">
-						Categoría en la que participa <span class="text-red-500">*</span>
+						Categoría <span class="text-red-500">*</span>
 					</label>
 					<select
 						id="category"
 						bind:value={formData.category}
+						onchange={(e) => {
+							const target = e.target as HTMLSelectElement;
+							if (target) updateParticipantsByCategory(target.value);
+						}}
 						required
 						class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
 					>
 						<option value="">Selecciona una categoría</option>
-						<option value="grupal">Grupal</option>
-						<option value="individual">Individual</option>
+						{#each INTERESCOLAR_CATEGORIES_LIST as category}
+							<option value={category.value}>{category.label}</option>
+						{/each}
 					</select>
 				</div>
+
+				<!-- Subcategoría para individual -->
+				{#if formData.category === INTERESCOLAR_CATEGORIES_VALUES.individual}
+					<div>
+						<label for="subcategory" class="mb-2 block text-sm font-medium text-white">
+							Subcategoría <span class="text-red-500">*</span>
+						</label>
+						<select
+							id="subcategory"
+							bind:value={formData.subcategory}
+							required
+							class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+						>
+							<option value="" disabled>Selecciona subcategoría</option>
+							{#each INTERESCOLAR_SUBCATEGORIES_LIST as subcategory}
+								<option value={subcategory.value}>{subcategory.label}</option>
+							{/each}
+						</select>
+					</div>
+				{/if}
+
+				{#if formData.category === INTERESCOLAR_CATEGORIES_VALUES.team}
+					<div>
+						<label for="groupname" class="mb-2 block text-sm font-medium text-white">
+							Nombre del equipo <span class="text-red-500">*</span>
+						</label>
+						<input
+							type="text"
+							id="groupname"
+							bind:value={formData.groupName}
+							required
+							class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+							placeholder="Nombre del equipo"
+						/>
+					</div>
+				{/if}
+
+				<!-- Participantes dinámicos -->
+				{#if formData.participants.length > 0}
+					<div>
+						<h3 class="mb-4 text-sm font-medium text-white">
+							{formData.category === INTERESCOLAR_CATEGORIES_VALUES.team
+								? 'Datos de los participantes'
+								: 'Datos del participante'} <span class="text-red-500">*</span>
+						</h3>
+						<div class="space-y-4">
+							{#each formData.participants as participant, index}
+								<div class="rounded-lg border border-white/20 bg-white/5 p-4">
+									{#if formData.category === INTERESCOLAR_CATEGORIES_VALUES.team}
+										<h5 class="mb-3 font-medium text-white">
+											Participante {index + 1}
+										</h5>
+									{/if}
+									<div class="grid gap-3 md:grid-cols-3">
+										<div>
+											<label
+												for="name-{index}"
+												class="mb-1 block text-xs font-medium text-white/80"
+											>
+												Nombre completo <span class="text-red-500">*</span>
+											</label>
+											<input
+												type="text"
+												id="name-{index}"
+												bind:value={formData.participants[index].name}
+												required
+												class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+												placeholder="Nombre del participante"
+											/>
+										</div>
+										<div>
+											<label for="age-{index}" class="mb-1 block text-xs font-medium text-white/80">
+												Edad <span class="text-red-500">*</span>
+											</label>
+											<input
+												type="number"
+												id="age-{index}"
+												bind:value={formData.participants[index].age}
+												required
+												min={getAgeRange(formData.schoolType).min}
+												max={getAgeRange(formData.schoolType).max}
+												class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+												placeholder="Edad"
+											/>
+										</div>
+										<div>
+											<label
+												for="grade-{index}"
+												class="mb-1 block text-xs font-medium text-white/80"
+											>
+												Curso <span class="text-red-500">*</span>
+											</label>
+											<select
+												id="grade-{index}"
+												bind:value={formData.participants[index].grade}
+												required
+												class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
+											>
+												{#if formData.schoolType}
+													{#each getGradeOptions(formData.schoolType) as grade}
+														<option value={grade}>{grade}</option>
+													{/each}
+												{:else}
+													<option value="" disabled>Selecciona un tipo de centro</option>
+												{/if}
+											</select>
+										</div>
+									</div>
+								</div>
+							{/each}
+						</div>
+					</div>
+				{/if}
 
 				<div class="flex items-start">
 					<input
@@ -806,77 +956,6 @@
 	</div>
 </section>
 
-<!-- Modal de confirmación -->
-{#if confirmationModalOpen}
-	<div
-		class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-		onkeydown={(e) => e.key === 'Escape' && (confirmationModalOpen = false)}
-		role="dialog"
-		aria-modal="true"
-		aria-labelledby="confirmation-title"
-		tabindex="-1"
-	>
-		<div class="mx-4 max-w-md rounded-lg bg-white p-6 shadow-xl">
-			<div class="mb-4">
-				<div class="mb-4 text-center text-4xl flex justify-center items-center">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						width="24"
-						height="24"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						class="lucide lucide-clipboard-list-icon lucide-clipboard-list text-primary w-16 h-16"
-						><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path
-							d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
-						/><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path
-							d="M8 16h.01"
-						/></svg
-					>
-				</div>
-				<h3 id="confirmation-title" class="text-xl font-semibold text-gray-900">
-					Confirmar inscripción
-				</h3>
-			</div>
-			<p class="mb-6 text-gray-600">
-				A continuación, enviarás una solicitud de inscripción a Cerebritos Interescolar. ¿Nos das
-				consentimiento para públicar y/o utilizar el material audiovisual que nos envíen para la
-				competición?
-			</p>
-
-			<div class="mb-6 flex items-start">
-				<input
-					type="checkbox"
-					id="audiovisualConsent"
-					bind:checked={formData.audiovisualConsent}
-					class="mt-1 h-4 w-4 rounded border-gray-300 bg-white text-primary focus:ring-primary"
-				/>
-				<label for="audiovisualConsent" class="ml-3 text-sm text-gray-700">
-					Sí, autorizo el uso de material audiovisual
-				</label>
-			</div>
-
-			<div class="flex gap-3">
-				<button
-					onclick={() => (confirmationModalOpen = false)}
-					class="flex-1 rounded-lg border border-gray-300 px-4 py-2 text-gray-700 transition-colors hover:bg-gray-50"
-				>
-					Cancelar
-				</button>
-				<button
-					onclick={confirmSubmission}
-					class="flex-1 rounded-lg bg-primary px-4 py-2 text-white transition-colors hover:bg-primary/90"
-				>
-					Enviar
-				</button>
-			</div>
-		</div>
-	</div>
-{/if}
-
 <!-- Modal -->
 {#if modalIsOpen}
 	<div
@@ -892,18 +971,37 @@
 			<div class="mb-4">
 				{#if modalType === 'success'}
 					<div class="mb-4 text-center text-4xl">✅</div>
+				{:else if modalType === 'confirmation'}
+					<div class="mb-4 text-center text-4xl">⚠️</div>
 				{:else}
 					<div class="mb-4 text-center text-4xl">❌</div>
 				{/if}
 				<h3 id="modal-title" class="text-xl font-semibold text-gray-900">{modalTitle}</h3>
 			</div>
 			<p class="mb-6 text-gray-600">{modalMessage}</p>
-			<button
-				onclick={handleModalClose}
-				class="w-full rounded-lg bg-primary px-4 py-2 text-white transition-colors hover:bg-primary/90"
-			>
-				Cerrar
-			</button>
+			{#if modalType === 'confirmation'}
+				<div class="flex gap-3">
+					<button
+						onclick={handleModalClose}
+						class="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-700 transition-colors hover:bg-gray-50"
+					>
+						Cancelar
+					</button>
+					<button
+						onclick={handleModalConfirm}
+						class="flex-1 rounded-lg bg-primary px-4 py-2 text-white transition-colors hover:bg-primary/90"
+					>
+						Confirmar
+					</button>
+				</div>
+			{:else}
+				<button
+					onclick={handleModalClose}
+					class="w-full rounded-lg bg-primary px-4 py-2 text-white transition-colors hover:bg-primary/90"
+				>
+					Cerrar
+				</button>
+			{/if}
 		</div>
 	</div>
 {/if}
