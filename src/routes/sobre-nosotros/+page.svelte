@@ -1,7 +1,7 @@
 <script lang="ts">
 	import UsersIcon from '$lib/components/icons/UsersIcon.svelte';
 	import FloatingShapes from '$lib/components/ui/FloatingShapes.svelte';
-	import TeamMemberCard from '$lib/components/TeamMemberCard.svelte';
+	import TeamMemberCard from '$lib/components/ui/cards/TeamMemberCard.svelte';
 
 	// Datos del equipo
 	const teamMembers = [
@@ -56,32 +56,6 @@
 			description:
 				'A lo largo de nuestra trayectoria hemos acompañado a miles de estudiantes en Canarias, impulsando el desarrollo del talento, la creatividad y el aprendizaje significativo en distintos contextos educativos y sociales.',
 			icon: '<svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>'
-		}
-	];
-
-	// Hitos y logros
-	const milestones = [
-		{
-			year: '2018',
-			title: 'Nacimiento de Cerebritos',
-			description:
-				'Comenzamos nuestra andadura con el objetivo de hacer el aprendizaje divertido y accesible para todos.'
-		},
-		{
-			year: '2018',
-			title: 'Expansión en Canarias',
-			description:
-				'Llevamos nuestros talleres a todas las islas del archipiélago, impactando a miles de estudiantes.'
-		},
-		{
-			year: '2021',
-			title: 'Lanzamiento de Interescolar',
-			description: 'Creamos la competición educativa que reúne a centros de todo el archipiélago.'
-		},
-		{
-			year: '2024',
-			title: 'Cerebritos Pro Academy',
-			description: 'Impulsamos la formación de alto rendimiento para competidores de élite.'
 		}
 	];
 
@@ -142,7 +116,7 @@
 			<h1 class="mb-6 font-rubik text-4xl font-bold md:text-5xl lg:text-6xl">Sobre Nosotros</h1>
 			<p class="mx-auto mb-8 max-w-3xl text-lg text-white/90 md:text-xl lg:text-2xl">
 				Desarrollando talento y despertando mentes brillantes a través del juego y la educación
-				innovadora en las Islas Canarias desde 2018.
+				innovadora en las Islas Canarias desde 2016.
 			</p>
 			<a
 				href="#nuestra-historia"

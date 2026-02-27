@@ -1,15 +1,18 @@
 <script lang="ts">
-	import FlipCard from '$lib/components/ui/cards/FlipCard.svelte';
+	import { CubeIcon, EyeOffIcon, HandshakeIcon, MultipleCubesIcon, PiramidIcon, RadioIcon, RedoDotIcon } from '$lib/components/icons';
+import FlipCard from '$lib/components/ui/cards/FlipCard.svelte';
 	import FloatingShapes from '$lib/components/ui/FloatingShapes.svelte';
 	import { pages } from '$lib/config/pages';
-	import { INTERESCOLAR_CATEGORIES_LIST, INTERESCOLAR_CATEGORIES_VALUES } from '$lib/constants/interescolar/categories';
+	import {
+		INTERESCOLAR_CATEGORIES_LIST,
+		INTERESCOLAR_CATEGORIES_VALUES
+	} from '$lib/constants/interescolar/categories';
 	import { CANARY_ISLANDS_LIST } from '$lib/constants/interescolar/islands';
 	import {
-		INTERESCOLAR_SCHOOLTYPE,
 		INTERESCOLAR_SCHOOLTYPE_LIST,
 		INTERESCOLAR_SCHOOLTYPE_VALUES
 	} from '$lib/constants/interescolar/schoolTypes';
-	import { INTERESCOLAR_SUBCATEGORIES_LIST, INTERESCOLAR_SUBCATEGORIES_VALUES } from '$lib/constants/interescolar/subcategories';
+	import { INTERESCOLAR_SUBCATEGORIES_LIST } from '$lib/constants/interescolar/subcategories';
 
 	// Estado del modal
 	let modalIsOpen = $state(false);
@@ -437,7 +440,7 @@
 			el uso de cubos de Rubik 3x3x3, separados en las siguientes categorías:
 		</p>
 
-		<div class="grid gap-32 md:grid-cols-2">
+		<div class="grid gap-32 xl:grid-cols-2">
 			<!-- Categoría Por Equipos - Columna izquierda (VERDE) -->
 			<div class="flex flex-col justify-between text-center">
 				<div>
@@ -454,38 +457,50 @@
 					<FlipCard
 						title="Resolver 12 cubos"
 						description="Resolver 12 cubos en el menor tiempo posible en un equipo de 4 personas"
-						icon="<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-users-icon lucide-users h-8 w-8 mx-auto'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><path d='M16 3.128a4 4 0 0 1 0 7.744'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><circle cx='9' cy='7' r='4'/></svg>"
 						colorClass="text-primary"
 						flipped={flippedCards['team-1']}
 						onclick={() => toggleCard('team-1')}
-					/>
+					>
+						{#snippet icon()}
+							<MultipleCubesIcon width="32"/>
+						{/snippet}
+					</FlipCard>
 
 					<FlipCard
 						title="Doble mano"
 						description="Resolver 2 cubos en pareja, uno con una mano y otro con la otra"
-						icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z' /></svg>"
 						colorClass="text-primary"
 						flipped={flippedCards['team-2']}
 						onclick={() => toggleCard('team-2')}
-					/>
+					>
+						{#snippet icon()}
+							<HandshakeIcon width="32"/>
+						{/snippet}
+					</FlipCard>
 
 					<FlipCard
 						title="Dúos a ciegas"
 						description="Se formarán 2 parejas, donde 1 de la pareja se tapará los ojos y moverá el cubo, y el otro le dará indicaciones de los movimientos a realizar."
-						icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M13 10V3L4 14h7v7l9-11h-7z' /></svg>"
 						colorClass="text-primary"
 						flipped={flippedCards['team-3']}
 						onclick={() => toggleCard('team-3')}
-					/>
+					>
+						{#snippet icon()}
+							<EyeOffIcon width="32"/>
+						{/snippet}
+					</FlipCard>
 
 					<FlipCard
 						title="Final - Relevos"
 						description="El equipo resolverá 4 cubos 3x3 a modo de relevos (1 por participante)."
-						icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' /></svg>"
 						colorClass="text-primary"
 						flipped={flippedCards['team-4']}
 						onclick={() => toggleCard('team-4')}
-					/>
+					>
+						{#snippet icon()}
+							<RedoDotIcon width="32"/>
+						{/snippet}
+					</FlipCard>
 				</div>
 			</div>
 
@@ -497,7 +512,7 @@
 					</h3>
 					<p class="mb-8 text-lg text-white/90">
 						Diseñada para destacar las habilidades personales, la iniciativa y el pensamiento
-						crítico.
+						crítico. Tenemos 2 subcategorías, divididas entre el cubo 3x3 y el Pyraminx.
 					</p>
 				</div>
 
@@ -506,20 +521,60 @@
 						<FlipCard
 							title="Media de 5 tiempos de 3x3"
 							description="Se realiza una media de 5 tiempos de 3x3, donde se descarta el mejor y el peor tiempo."
-							icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' /></svg>"
 							colorClass="text-secondary"
 							flipped={flippedCards['individual-1']}
 							onclick={() => toggleCard('individual-1')}
-						/>
-
+						>
+							{#snippet icon()}
+								<CubeIcon width="32"/>
+							{/snippet}
+						</FlipCard>
 						<FlipCard
-							title="Media de 5 en directo"
-							description="Se realizará una media de 5 tiempos de 3x3, en presencial o en directo."
-							icon="<svg class='h-8 w-8 mx-auto' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M15 12a3 3 0 11-6 0 3 3 0 016 0z' /><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z' /></svg>"
+							title="Media de 5 tiempos de Pyraminx"
+							description="Se realiza una media de 5 tiempos de Pyraminx, donde se descarta el mejor y el peor tiempo."
 							colorClass="text-secondary"
 							flipped={flippedCards['individual-2']}
 							onclick={() => toggleCard('individual-2')}
-						/>
+						>
+							{#snippet icon()}
+								<PiramidIcon width="32"/>
+							{/snippet}
+						</FlipCard>
+
+						<FlipCard
+							title="Media de 3x3 en directo"
+							description="Se realizará una media de 5 tiempos de 3x3, en presencial o en directo."
+							colorClass="text-secondary"
+							flipped={flippedCards['individual-3']}
+							onclick={() => toggleCard('individual-3')}
+						>
+							{#snippet icon()}
+								<svg class="mx-auto h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+									><path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+									/><path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+									/></svg
+								>
+							{/snippet}
+						</FlipCard>
+						<FlipCard
+							title="Media de Pyraminx en directo"
+							description="Se realizará una media de 5 tiempos de Pyraminx, en presencial o en directo."
+							colorClass="text-secondary"
+							flipped={flippedCards['individual-4']}
+							onclick={() => toggleCard('individual-4')}
+						>
+							{#snippet icon()}
+								<RadioIcon width="32"/>
+							{/snippet}
+						</FlipCard>
 					</div>
 				</div>
 			</div>

@@ -17,6 +17,7 @@
 	import AdvantageCard from '$lib/components/cards/AdvantageCard.svelte';
 	import { pages } from '$lib/config/pages';
 	import UsersIcon from '$lib/components/icons/UsersIcon.svelte';
+	import ModalBase from '$lib/components/ui/modal/ModalBase.svelte';
 
 	const sectionIds = {
 		inicio: 'inicio',
@@ -186,7 +187,7 @@
 </svelte:head>
 
 <!-- Sección 1 · Carrusel de imágenes como fondo -->
-<section class="relative flex min-h-[80vh] py-32 items-center justify-center overflow-hidden">
+<section class="relative flex min-h-[80vh] items-center justify-center overflow-hidden py-32">
 	<!-- Carrusel de fondo -->
 	<div class="absolute inset-0">
 		{#each carouselImages as image, index}
@@ -200,7 +201,7 @@
 					data-src={image.large}
 					data-src-medium={image.medium}
 					alt={image.alt}
-					class="h-full w-full object-cover transition-all duration-300 loaded:blur-0"
+					class="loaded:blur-0 h-full w-full object-cover transition-all duration-300"
 					style="object-position: {image.position};"
 					loading="lazy"
 				/>
@@ -271,7 +272,7 @@
 		useGradient={false}
 	/>
 
-	<div class="relative z-[2] container mx-auto px-4">
+	<div class="relative z-2 container mx-auto px-4">
 		<div id={sectionIds.beneficios} class="flex flex-col items-center justify-start gap-4">
 			<div class="mb-12 flex flex-col gap-4 px-8 text-center md:px-32">
 				<h2 class="font-rubik text-3xl font-bold text-white md:text-4xl">Beneficios</h2>
@@ -281,6 +282,18 @@
 					áreas del desarrollo, generando beneficios que nos acompañan tanto en nuestra vida
 					académica como cotidiana.
 				</p>
+				<!-- ModalBase
+				<ModalBase buttonClass="bg-white py-8 px-4 rounded-lg justify-start flex items-end hover:bg-white/90">
+					{#snippet buttonContent()}
+						<span class="">Hola caracola</span>
+					{/snippet}
+					<div class="h-50 w-100 bg-white rounded-lg">
+						Hola negros de mierda
+
+						<button >Close</button>
+					</div>
+				</ModalBase>
+				-->
 			</div>
 			<div class="grid grid-cols-1 gap-8 px-8 md:px-0 xl:grid-cols-3">
 				<BenefitCard
@@ -439,7 +452,8 @@
 					Masteriza el arte del Speedcubing
 				</h3>
 				<p class="mx-auto mt-6 max-w-3xl text-lg text-white/90 md:text-xl">
-					Transforma tu pasión por los cubos en una habilidad profesional. Accede al entrenamiento más avanzado para llevas tus habilidades al siguiente nivel.
+					Transforma tu pasión por los cubos en una habilidad profesional. Accede al entrenamiento
+					más avanzado para llevas tus habilidades al siguiente nivel.
 				</p>
 			</div>
 
@@ -611,7 +625,7 @@
 				<div class="space-y-12">
 					<h3 class="text-2xl font-semibold text-text-primary">Información de Contacto</h3>
 
-					<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+					<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
 						<div class="flex items-start space-x-4">
 							<div
 								class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10"

@@ -1,10 +1,12 @@
 <script lang="ts">
+	import type { Snippet } from "svelte";
+
 	export let title: string;
 	export let description: string;
-	export let icon: string;
 	export let colorClass: string = 'text-primary';
 	export let flipped: boolean = false;
 	export let onclick: () => void = () => {};
+	export let icon: Snippet;
 </script>
 
 <button class="flip-card" class:flipped {onclick}>
@@ -12,27 +14,10 @@
 		<div class="flip-card-front">
 			<div class="flex h-full flex-col justify-center rounded-lg bg-white p-6 shadow-md">
 				<div class="mb-3 flex items-center justify-around {colorClass}">
-					{@html icon}
+					{@render icon()}
 				</div>
 				<h4 class="text-lg font-bold {colorClass}">{title}</h4>
-			</div>
-			<!-- Icono de indicador -->
-			<div class="absolute top-2 right-2 flex h-6 w-6 items-center justify-center">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					viewBox="0 0 24 24"
-					stroke="currentColor"
-					fill="none"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					class="lucide lucide-flip-horizontal-icon lucide-flip-horizontal h-4 w-4 text-gray-400"
-					><path d="M14 4.1 12 6" /><path d="m5.1 8-2.9-.8" /><path d="m6 12-1.9 2" /><path
-						d="M7.2 2.2 8 5.1"
-					/><path
-						d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"
-					/></svg
-				>
+				<h5 class="text-sm text-gray-400">(pulsa aquí)</h5>
 			</div>
 		</div>
 		<div class="flip-card-back">

@@ -3,9 +3,9 @@
 	import { menuOpen } from '$lib/stores/ui';
 	import { afterNavigate } from '$app/navigation';
 	import Dropdown from './Dropdown.svelte';
+	import { MenuIcon } from '../icons';
 
 	function toggleMenu() {
-		console.log($menuOpen);
 		menuOpen.set(!$menuOpen);
 	}
 
@@ -36,8 +36,7 @@
 			<a
 				href={pages.proAcademy}
 				class="block px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
-				target="_blank"
-				>Cerebritos Pro Academy</a
+				target="_blank">Cerebritos Pro Academy</a
 			>
 			<a
 				href={pages.interescolar}
@@ -46,27 +45,14 @@
 			>
 			<a
 				href={pages.eventos}
-				class="px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary hidden"
+				class="hidden px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
 				>Próximos eventos</a
 			>
 		</Dropdown>
 	</div>
 	<div class="flex items-center justify-center md:hidden">
 		<button onclick={toggleMenu} title="toggleMenu">
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				class="h-6 w-6"
-				fill="none"
-				viewBox="0 0 24 24"
-				stroke="currentColor"
-			>
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					stroke-width="2"
-					d="M4 6h16M4 12h16M4 18h16"
-				/>
-			</svg>
+			<MenuIcon />
 		</button>
 
 		<ul
@@ -92,8 +78,7 @@
 						<a
 							href={pages.proAcademy}
 							class="block px-8 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
-							target="_blank"
-							>Cerebritos Pro Academy</a
+							target="_blank">Cerebritos Pro Academy</a
 						>
 					</li>
 					<li>
@@ -106,14 +91,14 @@
 					<li>
 						<a
 							href={pages.eventos}
-							class="block px-8 py-2 transition-colors duration-150 ease-in-out hover:text-primary hidden"
+							class="block hidden px-8 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
 							>Próximos eventos</a
 						>
 					</li>
 				</ul>
 			</li>
 			<!-- quitar el hidden, para cuando la app esté hecha -->
-			<li class="pt-4 hidden">
+			<li class="hidden pt-4">
 				<a href="/#" class="bg-gradient mx-16 block rounded-lg px-4 py-2 text-center text-white"
 					>Acceder</a
 				>
@@ -122,7 +107,9 @@
 	</div>
 
 	<!-- falta el md:block, pero para cuando esté la app -->
-	<a href="/#" class="bg-gradient hidden rounded-lg px-4 py-2 text-white hover:scale-105 ease-in-out transition-all duration-500"
+	<a
+		href="/#"
+		class="bg-gradient hidden rounded-lg px-4 py-2 text-white transition-all duration-500 ease-in-out hover:scale-105"
 		>Acceder</a
 	>
 </nav>

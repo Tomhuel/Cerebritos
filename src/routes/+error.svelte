@@ -49,7 +49,7 @@
 
 		<!-- Información adicional -->
 		{#if $page.status && $page.status !== 404}
-			<div class="mt-8 rounded-lg bg-gray-100 p-4">
+			<div class="mt-8 p-4">
 				<p class="text-sm text-gray-600">
 					Código de error: <span class="font-mono font-semibold">{$page.status}</span>
 				</p>
