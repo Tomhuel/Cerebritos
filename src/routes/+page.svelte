@@ -187,7 +187,7 @@
 </svelte:head>
 
 <!-- Sección 1 · Carrusel de imágenes como fondo -->
-<section class="relative flex min-h-[80vh] items-center justify-center overflow-hidden py-32">
+<section class="relative flex min-h-[80vh] py-32 items-center justify-center overflow-hidden">
 	<!-- Carrusel de fondo -->
 	<div class="absolute inset-0">
 		{#each carouselImages as image, index}
@@ -201,7 +201,7 @@
 					data-src={image.large}
 					data-src-medium={image.medium}
 					alt={image.alt}
-					class="loaded:blur-0 h-full w-full object-cover transition-all duration-300"
+					class="h-full w-full object-cover transition-all duration-300 loaded:blur-0"
 					style="object-position: {image.position};"
 					loading="lazy"
 				/>
@@ -282,18 +282,6 @@
 					áreas del desarrollo, generando beneficios que nos acompañan tanto en nuestra vida
 					académica como cotidiana.
 				</p>
-				<!-- ModalBase
-				<ModalBase buttonClass="bg-white py-8 px-4 rounded-lg justify-start flex items-end hover:bg-white/90">
-					{#snippet buttonContent()}
-						<span class="">Hola caracola</span>
-					{/snippet}
-					<div class="h-50 w-100 bg-white rounded-lg">
-						Hola negros de mierda
-
-						<button >Close</button>
-					</div>
-				</ModalBase>
-				-->
 			</div>
 			<div class="grid grid-cols-1 gap-8 px-8 md:px-0 xl:grid-cols-3">
 				<BenefitCard
@@ -404,7 +392,7 @@
 	<div class="relative z-[2] container mx-auto px-4">
 		<div class="text-center">
 			<h2 class="mb-12 font-rubik text-3xl font-bold text-primary md:text-4xl">Eventos</h2>
-			<div class="grid gap-6 px-8 md:grid-cols-3 md:px-24">
+			<div class="grid gap-6 px-8 md:grid-cols-2 md:px-24">
 				<EventCard
 					title="Liga Cerebritos"
 					description="Accede a la liga de Cerebritos, donde podrás competir con todos los integrantes de Cerebritos"
@@ -419,6 +407,7 @@
 				>
 					<RankingIcon width="36" classname="text-primary"></RankingIcon>
 				</EventCard>
+				<!-- INTERESCOLAR
 				<EventCard
 					title="Interescolar Cerebritos"
 					description="Uniros tú y tu escuela a la Liga Interescolar de Cerebritos, donde varios colegios de toda Canarias compiten entre sí en retos de lógica y resolución"
@@ -426,6 +415,7 @@
 				>
 					<SchoolIcon width="36" classname="text-primary"></SchoolIcon>
 				</EventCard>
+				-->
 			</div>
 		</div>
 	</div>
@@ -452,8 +442,7 @@
 					Masteriza el arte del Speedcubing
 				</h3>
 				<p class="mx-auto mt-6 max-w-3xl text-lg text-white/90 md:text-xl">
-					Transforma tu pasión por los cubos en una habilidad profesional. Accede al entrenamiento
-					más avanzado para llevas tus habilidades al siguiente nivel.
+					Transforma tu pasión por los cubos en una habilidad profesional. Accede al entrenamiento más avanzado para llevas tus habilidades al siguiente nivel.
 				</p>
 			</div>
 
@@ -625,7 +614,7 @@
 				<div class="space-y-12">
 					<h3 class="text-2xl font-semibold text-text-primary">Información de Contacto</h3>
 
-					<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+					<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 						<div class="flex items-start space-x-4">
 							<div
 								class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10"
