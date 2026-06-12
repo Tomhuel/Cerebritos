@@ -156,7 +156,7 @@
 			<section>
 				<h2 class="mb-4 text-2xl font-semibold text-text-primary">8. Contacto</h2>
 				<p>
-					Para cualquier duda o consulta sobre nuestra Política de Cookies, puede contactar con nosotros a través del correo electrónico: <strong>es.cerebritos@gmail.com</strong>
+					Para cualquier duda o consulta sobre nuestra Política de Cookies, puede contactar con nosotros a través del correo electrónico: <strong>entrenandocerebritos@gmail.com</strong>
 				</p>
 			</section>
 

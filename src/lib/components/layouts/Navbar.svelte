@@ -38,13 +38,11 @@
 				class="block px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
 				target="_blank">Cerebritos Pro Academy</a
 			>
-			<!-- INTERESCOLAR
 			<a
 				href={pages.interescolar}
 				class="block px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
 				>Interescolar Cerebritos</a
 			>
-				-->
 			<a
 				href={pages.eventos}
 				class="hidden px-6 py-2 transition-colors duration-150 ease-in-out hover:text-primary"
@@ -83,7 +81,6 @@
 							target="_blank">Cerebritos Pro Academy</a
 						>
 					</li>
-					<!-- INTERESCOLAR
 					<li>
 						<a
 							href={pages.interescolar}
@@ -91,8 +88,7 @@
 							>Interescolar Cerebritos</a
 						>
 					</li>
-					-->
-					<!-- INTERESCOLAR
+					<!--
 					<li>
 						<a
 							href={pages.eventos}

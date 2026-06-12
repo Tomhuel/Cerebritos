@@ -30,7 +30,7 @@
 					<li><strong>NIF:</strong> [Pendiente de inscripción]</li>
 					<li><strong>Domicilio:</strong> Canarias, España</li>
 					<li><strong>Teléfono:</strong> [Número de contacto]</li>
-					<li><strong>Correo electrónico:</strong> es.cerebritos@gmail.com</li>
+					<li><strong>Correo electrónico:</strong> entrenandocerebritos@gmail.com</li>
 					<li><strong>Actividad:</strong> Asociación sin ánimo de lucro dedicada al desarrollo de inteligencias múltiples</li>
 				</ul>
 			</section>
@@ -98,7 +98,7 @@
 			<section>
 				<h2 class="mb-4 text-2xl font-semibold text-text-primary">9. Contacto</h2>
 				<p>
-					Para cualquier duda, sugerencia o comunicación relacionada con este Aviso Legal, puede contactar con nosotros a través del correo electrónico: <strong>es.cerebritos@gmail.com</strong>
+					Para cualquier duda, sugerencia o comunicación relacionada con este Aviso Legal, puede contactar con nosotros a través del correo electrónico: <strong>entrenandocerebritos@gmail.com</strong>
 				</p>
 			</section>
 

@@ -7,7 +7,6 @@
 		CanaryIcon,
 		TrophyIcon,
 		RankingIcon,
-		SchoolIcon
 	} from '$lib/components/icons';
 	import EventCard from '$lib/components/cards/EventCard.svelte';
 	import TallerCard from '$lib/components/cards/TallerCard.svelte';
@@ -17,7 +16,6 @@
 	import AdvantageCard from '$lib/components/cards/AdvantageCard.svelte';
 	import { pages } from '$lib/config/pages';
 	import UsersIcon from '$lib/components/icons/UsersIcon.svelte';
-	import ModalBase from '$lib/components/ui/modal/ModalBase.svelte';
 
 	const sectionIds = {
 		inicio: 'inicio',

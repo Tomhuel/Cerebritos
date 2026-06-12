@@ -26,7 +26,7 @@
 					<li><strong>Responsable:</strong> Cerebritos Asociación</li>
 					<li><strong>NIF:</strong> [Pendiente de inscripción]</li>
 					<li><strong>Domicilio:</strong> Canarias, España</li>
-					<li><strong>Correo electrónico:</strong> es.cerebritos@gmail.com</li>
+					<li><strong>Correo electrónico:</strong> entrenandocerebritos@gmail.com</li>
 					<li><strong>Sitio web:</strong> www.cerebritos.org</li>
 				</ul>
 			</section>
@@ -119,7 +119,7 @@
 					<li><strong>Revocar consentimiento:</strong> Retirar el consentimiento otorgado</li>
 				</ul>
 				<p class="mt-4">
-					Para ejercer estos derechos, contacte con nosotros en <strong>es.cerebritos@gmail.com</strong> indicando "Ejercicio de derechos RGPD" en el asunto.
+					Para ejercer estos derechos, contacte con nosotros en <strong>entrenandocerebritos@gmail.com</strong> indicando "Ejercicio de derechos RGPD" en el asunto.
 				</p>
 			</section>
 

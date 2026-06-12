@@ -35,13 +35,11 @@
 					>Liga Cerebritos</a
 				>
 			</li>
-			<!-- INTERESCOLAR
 			<li>
 				<a href={pages.interescolar} class="text-sm text-gray-600 hover:underline"
 					>Interescolar Cerebritos</a
 				>
 			</li>
-			-->
 		</ol>
 	</div>
 	<div class="flex flex-col gap-2">
